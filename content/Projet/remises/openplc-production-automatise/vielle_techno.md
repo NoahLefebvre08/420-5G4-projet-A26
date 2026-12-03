@@ -49,8 +49,87 @@ Reponses :
 >Projets d'automatisation personnalisés : il permet de prototyper ou de déployer des systèmes de contrôle sur mesure (domotique avancée, irrigation, petites machines ou lignes de production) sans dépendre d'un seul fabricant (Autonomy / OpenPLC).
 >
 
+Promt (GPT-6) : `C'est quoi un openPcl et a quoi sa sert.` 
 
+Reponses : 
 
+Qu'est-ce qu'un PLC ?
+Un PLC (Programmable Logic Controller), appelé en français API (Automate Programmable Industriel), est un ordinateur industriel conçu pour automatiser et contrôler des machines, des équipements et des procédés industriels.
+
+En termes simples, c'est le « cerveau » d'une machine automatisée.
+
+Il reçoit des informations provenant de capteurs, les analyse selon un programme informatique et commande ensuite des équipements comme des moteurs, des pompes, des valves ou des convoyeurs.
+1. Comment fonctionne un PLC ?
+Un PLC fonctionne principalement en trois étapes :
+
+1. Entrées (Inputs)
+
+Le PLC reçoit des informations provenant des capteurs et des boutons.
+
+2. Traitement (Processing)
+
+Le PLC exécute son programme et décide quelles actions effectuer.
+
+3. Sorties (Outputs)
+
+Le PLC commande les moteurs, les lumières, les valves et les autres équipements.
+
+Ce cycle se répète continuellement, permettant au PLC de réagir aux changements dans le système.
+
+2. Exemple concret : un convoyeur automatique
+
+Imagine une usine qui transporte des boîtes sur un convoyeur.
+1. Un capteur détecte qu'une boîte arrive.
+2. Le PLC reçoit le signal du capteur.
+3. Le PLC vérifie son programme.
+4. Il active le moteur du convoyeur.
+5. Lorsqu'un autre capteur détecte la boîte à destination, le PLC arrête le moteur.
+Tout cela se fait automatiquement, sans intervention humaine constante.
+3. Les principaux composants d'un PLC
+
+| Composant                  | Fonction                                                                                                                                                                                                   |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CPU |    Exécute le programme et prend les décisions |
+| Inputs | Reçoivent les signaux des capteurs  |
+| Outputs | Commandent les équipements |
+| Power Supply | Fournit l'alimentation électrique |
+| Communication Module | Permet de communiquer avec d'autres équipements |
+
+4. Avec quels langages programme-t-on un PLC ?
+Les principaux langages utilisés sont :
+- Ladder Logic (LD) : ressemble à un circuit électrique avec des relais.
+- Structured Text (ST) : ressemble à un langage informatique comme Pascal.
+- Function Block Diagram (FBD) : utilise des blocs reliés entre eux.
+
+5. Où retrouve-t-on les PLC ?
+- Usines automobiles
+- Lignes d'embouteillage
+- Systèmes de ventilation (HVAC)
+- Ascenseurs
+- Stations de pompage
+- Convoyeurs industriels
+- Systèmes de traitement de l'eau
+
+6. Exemples de fabricants populaires
+
+Siemens
+SIMATIC S7-1200 / S7-1500
+Allen-Bradley
+CompactLogix / ControlLogix
+Schneider Electric
+Modicon
+Mitsubishi Electric
+MELSEC
+
+Sources et références
+Voici les sources techniques utilisées pour cette explication :
+1. NIST (National Institute of Standards and Technology) — Définition officielle d'un PLC et de ses fonctions. NIST – Programmable Logic Controller.
+2. Rockwell Automation — Fonctionnement, applications et programmation des automates industriels. Rockwell Automation – Automates programmables.
+3. Eaton — Explication du cycle de fonctionnement d'un PLC et de ses composants. Understanding Programmable Logic Controllers.
+
+À retenir : un PLC est un ordinateur industriel qui permet à une machine de prendre des décisions et d'effectuer des actions automatiquement à partir d'un programme.
+
+Si tu souhaites apprendre l'automatisation industrielle, comprendre les PLC est l'une des meilleures bases à acquérir.
 
 {{% /expand %}}
 
@@ -58,6 +137,7 @@ Reponses :
 
 ### 2. Audit des citations/comparaison critique de la recherche avec LLM VS Moteur de recherche.
 
+Pour obtenir des informations générales sur les PLCs, une recherche google renvoi des pages qui contiennent beaucoup plus de détails que la réponse fourni par les llms. Ex. : https://fr.wikipedia.org/wiki/Automate_programmable_industriel. Les llms ont tendance à résumer l'information, ce qui peut faire que la réponse semble incomplète ou qu'elle manque de profondeur. Cependant, les llms sont plus efficace pour avoir une idée d'ensemble du sujet et facilitent grandement la compréhension. Dans certains cas, ils fournissent même des exemples avec des images pour rendre le sujet encore plus clair. (Exemple: la reponse de GPT-6 plus haut).
 
 
 ## (Cette partie est a la fin de la page)
