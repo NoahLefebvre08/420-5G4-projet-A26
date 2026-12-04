@@ -139,6 +139,76 @@ Si tu souhaites apprendre l'automatisation industrielle, comprendre les PLC est 
 
 Pour obtenir des informations générales sur les PLCs, une recherche google renvoi des pages qui contiennent beaucoup plus de détails que la réponse fourni par les llms. Ex. : https://fr.wikipedia.org/wiki/Automate_programmable_industriel. Les llms ont tendance à résumer l'information, ce qui peut faire que la réponse semble incomplète ou qu'elle manque de profondeur. Cependant, les llms sont plus efficace pour avoir une idée d'ensemble du sujet et facilitent grandement la compréhension. Dans certains cas, ils fournissent même des exemples avec des images pour rendre le sujet encore plus clair. (Exemple: la reponse de GPT-6 plus haut).
 
+Autrement, si on compare deux modele different de llm donc dans cette exemple gemeni neon 4 et chat gpt 6 , on peux constater que le model plus puissant donne une reponse relativement plus courte en donnant un resumer plus claire et demande ensuite une precision afin de s'aligner et etre plus eclerer par la suite. Au contraire, chat gpt donne une reponses tres longue en donnant tout plein d'explications sur plusieurs aspect du sujet initial comme dans notre exemple se qui a mon avis donne un impressions de nous saturer d'informations lorsque tu commence par la.
+
+
+
+#### 2.1 Force et faiblesse des recherches avec llm VS Avec moteur de recherche.
+
+#### Recherche avec llm (Modle plus puissant : Gemini Neon 4) 
+
+Forcess : 
+
+- Reponse courte et claire.
+- citation utile et pertinente.
+- Donne des infomations nouvelles qui favorise la comprension
+- Peut donner une reponse personalises sur le sujet si l'utilisateur veux une explication ou une informations precise.
+
+Faiblesses :
+
+- Resume en grande partie certains site web.
+- utilise plus de resource afin d'effecture la recherche.
+- A besoin d'informations supplementaire afin de donner une reponse plus precise
+
+
+#### Recherche avec un llm (Modele moins puissant : ChatGPT 6)
+
+Forces : 
+
+- Est capables de donnees une quantite enorme d'informations.
+- Peut generer des images pour favoriser la comprension.
+- Peut donner une reponse personalises sur le sujet si l'utilisateur veux une explication ou une informations precise.
+
+Faiblesses :
+
+- La meme force qui donne la capaciter de donner beaucoup d'informations pour aussi dans certaines situation etre une faiblesse en donnant des trop grandes reponses qui peut melanger des personnes qui ne sont pas familier avec les sujer.
+
+
+#### Recherche avec le moteur de recherche.
+
+Force : 
+
+- Donne des site web connu et pertinent sur le sujet. 
+- Prend moins de resources 
+- Donne un grand catalogue d'informations qui est moins saturante car il sont dans les sites web qui peuvent etre consulte un apres lautre et pas forcement tout d'un coup comme avec les llm.
+
+
+Faiblesse : 
+
+- Peux donnez des informations moins pertinente dependament des cites web affichez.
+
+- Demande plus de temps pour trouver les informations.
+
+- ne peux pas repondre a une questions precise que l'utilisateur demande sur le sujet.
+
+
+
+
+### 3. Source pivot.
+
+Lors du premier prompt donnez a gemini pour la recherche initial, certaines sources on ete citez plusieurs fois dans la reponses du llms.
+Dans ces sources, il y a notament le site web : https://wegfrance.news/plc-ou-automates-programmables-industriels-comprendre-leur-role-et-leur-fonctionnement/ qui est de loin la source qui a ete utilisee le plus au point au une grande partie de la reponse du llm est un copier du site web de reference.
+
+
+
+
+
+
+
+#### Recherche avec mml 
+
+
+
 
 ## (Cette partie est a la fin de la page)
 ### Citations des sources 
