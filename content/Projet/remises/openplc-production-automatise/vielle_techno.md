@@ -205,10 +205,21 @@ Dans ces sources, il y a notament le site web : https://wegfrance.news/plc-ou-au
 
 
 
-#### Recherche avec mml 
-
-
-
-
-## (Cette partie est a la fin de la page)
 ### Citations des sources 
+
+- https://fr.wikipedia.org/wiki/Automate_programmable_industriel
+- https://botec.com/fr/glossary/automate-programmable-industriel-plc/
+- https://www.ip-systemes.com/details-qu+est+ce+qu+un+automate+programmable+industriel+-772.html
+- https://proax.ca/fr/blog/post/what-is-plc
+- https://wegfrance.news/plc-ou-automates-programmables-industriels-comprendre-leur-role-et-leur-fonctionnement/
+- https://www.onlogic.com/fr/blog/qu-est-ce-qu-un-plc-comment-ca-marche/
+
+
+
+### Autres sources 
+
+- 
+- 
+- 
+- 
+
