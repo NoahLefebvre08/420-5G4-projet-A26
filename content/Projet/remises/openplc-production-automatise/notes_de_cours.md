@@ -105,38 +105,63 @@ weight = 2
 
 
 
+**### Les PLC (Programmable Logic Controller) ou API (automate programmable industriel)**
 
-### Les PLC(Programmable Logic Controller) ou API(automate programmable industriel)
+Tout d'abord, il est important de comprendre ce qu'est un PLC.
 
-Tout d'abord, il est important de comprendre c'est quoi un PLC.
+Un PLC (Programmable Logic Controller) est un petit ordinateur qui est capable d'effectuer des sorties préprogrammées sur la base d'entrées et d'un ensemble de règles spécifiques et différentes selon le besoin.
 
-Un plc ou (Programmable Logic Controller), est un petit ordinateur qui est capable d'effectuer des sorties preprogrammer sur le base d'entrer et sur une ensemble de regles specifique et differente selon le besoin.
-Que ca soit dans une application commercial ou industriel, les plc sont autant utiliser pour controller des systemes avec des petites intervention manuelle qui prend des simples commandes comme marche/arret, qu'avec des systemes bien plus plus complexe qui prend en compte des calculs, des sequances specifique une logique particuliere.
+Que ce soit dans une application commerciale ou industrielle, les PLC sont autant utilisés pour contrôler des systèmes avec de petites interventions manuelles qui prennent de simples commandes comme marche/arrêt, qu'avec des systèmes bien plus complexes qui prennent en compte des calculs, des séquences spécifiques et une logique particulière.
 
 <img src="fonctionnement_plc.jpg" onerror="this.onerror=null;this.src='../fonctionnement_plc.jpg';" alt="Du contrôle simple à l'automatisation complexe avec un PLC" style="max-width: 100%; height: auto; border-radius: 8px;">
 
-### Contexte historique des Programmable Logic Controller.
+**### Contexte historique des Programmable Logic Controller.**
 
-## Pouquoi et comment les plc sont apparue ?
- 
-**Durant le debut des annees 1950-1960:**
+**## Pourquoi et comment les PLC sont-ils apparus ?**
+**\*\*Durant le début des années 1950-1960:\*\***
 
+Avant l'apparition des PLC, les usines de l'époque utilisaient des outils qui seraient aujourd'hui considérés comme les ancêtres des PLC. Parmi ces anciens outils, on peut nommer **\*\*les minuteries à came\*\***, **\*\*les relais\*\*** et **\*\*des contrôleurs en boucle fermée et des séquenceurs comme logique de commande pour la fabrication\*\***.
 
-Avant l'apparition des plc les usines de l'epoque utilisait des outils qui serait aujourd'hui consider comme les encetres des plcs. parmis ces encien outiles on peut nommer **les minuteries a came**, **les relais** et **des controleurs en boucles fermee et des sequenceurs comme logique de commande pour la fabrication**.
+Ces systèmes étaient faits avec des câbles, ce qui rendait le contrôle de ces machines/systèmes très dur et compliqué, car il fallait constamment faire du recâblage et mettre à jour la documentation. En plus de ça, il était possible qu'un simple fil soit à la mauvaise place pour que le système soit défectueux.
 
-Ces systemes etais faite avec des cables , se qui rendait le controle de ces machines/systemes tres dure et compliquer car il fallais constament faire du recablage et de mettre a jour les documentation. En plus de ca il etais possible qu'un simple fil soit a la mauvaise place pour que le systeme soit defectueux.
+C'est en essayant de corriger ces défauts de fonctionnement que les premiers essais d'utilisation d'ordinateurs pour remplacer les panneaux de relais ont eu lieu.
 
-C'est en esseyant de corriges ces defaut de fonctionnement que les premiere essaie d'utiliser des ordinateurs pour remplacer les panneaux de relais.
-Le probelem , c'est que les ordinateurs de l'epoque etais fragiles et comme les ordinateurs personelle d'aujourd'hui, reagissait mal au condition des usines avec la chaleur, la poussiere, les vibreation et les nombreuses coupure de courant que les usines subissait.
-Un autre probleme qu'avant ces systemes est que a la place d'avoir besoins d'electicien pour arranger les fils, les usines avait besoin de programmeur pour regler et reparer les systemes.
+Le problème, c'est que les ordinateurs de l'époque étaient fragiles et, comme les ordinateurs personnels d'aujourd'hui, réagissaient mal aux conditions des usines avec la chaleur, la poussière, les vibrations et les nombreuses coupures de courant que les usines subissaient.
 
+Un autre problème de ces systèmes était qu'au lieu d'avoir besoin d'électriciens pour arranger les fils, les usines avaient besoin de programmeurs pour régler et réparer les systèmes.
 
-**Debut des annees 1970:** 
+**\*\*Début des années 1970:\*\*** 
 
-Face a l'echec de ces systemes,  la compagnie Genaral Motors , on commander et demander la creation d'une machine avec des specifications particuliere.
-Se contrat a ete pris par une compagnie sous le nom de **Bedford Associates** ou travaillait un certain **Richard E. Morley.** qui est aujoud'hui connu comme le pere des plc.
-Effectivement, c'est avec l'aide de son equipe que Richard E. Morley, on fabriquer le premiere plc, un ordinateur specialise et plus rebuste que jamais. 
-Elle a ete non selement penser pour survivre les conditions difficiles des usines mais aussi pour etre facilmeent programmable par des electriciens principalement grace au language **Ladder** qui est capable d'imiter les enciens schemeas de relais.
+Face à l'échec de ces systèmes, la compagnie General Motors a commandé et demandé la création d'une machine avec des spécifications particulières.
 
-C'est ainsi que la production des premieres Modicon 084 qui est.
+Ce contrat a été pris par une compagnie sous le nom de **\*\*Bedford Associates\*\***, où travaillait un certain **\*\*Richard E. Morley.\*\***, qui est aujourd'hui connu comme le père des PLC.
 
+Effectivement, c'est avec l'aide de son équipe que Richard E. Morley a fabriqué le premier PLC, un ordinateur spécialisé et plus robuste que jamais.
+
+Il a été non seulement pensé pour survivre aux conditions difficiles des usines, mais aussi pour être facilement programmable par des électriciens, principalement grâce au langage **\*\*Ladder\*\***, qui est capable d'imiter les anciens schémas de relais.
+
+C'est ainsi que la mise en production du premier modèle de PLC, le Modicon 084, commence. C'est aussi à ce moment-là et dans ce même contexte que le protocole de communication Modbus, dont nous allons parler plus tard au chapitre \*\* \*\*, a été inventé.
+
+Évidemment, à partir de ce moment jusqu'aux années 80 et 90, les PLC et la manière dont on les exploitait ont continué de se développer, notamment grâce aux ordinateurs qui ont rendu les interfaces plus accessibles et permis un contrôle précis et des résultats efficaces.
+
+Vous pouvez en lire plus sur cette partie de l'histoire des PLC sur
+
+*\*[https://plcmastery.com/histoire-de-lautomate-programmable-plc/\*](https://plcmastery.com/histoire-de-lautomate-programmable-plc/*)*
+
+**## L'introduction à OpenPLC**
+
+**\*\*### Années 2000\*\***
+
+Pour être en mesure de comprendre les raisons qui ont poussé un jeune étudiant à inventer et créer OpenPLC, il faut en premier lieu expliquer les problèmes que l'industrie des PLC avait à cette époque.
+
+Effectivement, durant les années 1990-2000, les PLC ont pris un contrôle presque total dans les usines.
+
+L'utilisation de ceux-ci était essentielle tellement la technologie disponible était un avantage pour la production.
+
+Cependant, l'émergence de toutes ces technologies a laissé aux nombreuses compagnies qui produisaient ces systèmes la liberté de choisir quelques normes de production, le contrôle sur les spécifications, les extensions et l'ergonomie voulues de leurs modèles. Ce concept communément appelé le vendor lock-in ou verrouillage propriétaire a fait en sorte que lorsqu'une usine utilisait un système PLC d'une compagnie, il était extrêmement difficile de faire un changement, car il fallait exclusivement passer par cette compagnie pour avoir des solutions précises à leurs systèmes.
+
+De plus, le coût du matériel ainsi que celui des logiciels qui venaient sous forme de licences étaient considérables, non seulement pour les compagnies qui voulaient investir dans ces systèmes, mais aussi pour les écoles d'ingénierie qui devaient investir dans ces licences de logiciels pour pouvoir donner des cours.
+
+Finalement, le fait que les systèmes et logiciels de l'époque étaient des systèmes fermés (qui ne montraient pas les schémas de production, l'intégralité du code utilisé ou le firmware) faisait en sorte que les gens en charge de la cybersécurité avaient très peu de moyens pour penser à des défenses.
+
+Toutes ces contraintes ont mené à l'apparition de systèmes open source pour venir concurrencer les producteurs de l'époque et c'est aussi le cas avec Thiago Alves qui, pour un projet de fin d'études en ingénierie électrique, décida de créer OpenPLC, une plateforme open source d'automatisation industrielle qui a aidé et qui est vite devenue la plateforme la plus utilisée dans le monde de l'automatisation grâce à son respect des normes de l'industrie, son accessibilité hors pair et sa compatibilité avec la plupart des grands langages de contrôle automatisé.
