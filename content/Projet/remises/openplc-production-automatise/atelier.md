@@ -3,25 +3,53 @@ title = "Atelier"
 weight = 3
 +++
 
-{{% expand title = "Plan de structure de l'atelier OpenPLC "%}}
+## Résultat final attendu: 
 
-## 1. Structure de l'usine virtuelle
+(gif de lusine en marche)
 
-| Rôle | Outil gratuit (Open Source) | Comment ça s'intègre dans le projet |
-| :--- | :--- | :--- |
-| **1. L'IDE de programmation** | **OpenPLC Editor** | Logiciel gratuit (Linux, Windows, macOS) installé sur le poste de l'étudiant pour écrire la logique en *Structured Text*  et exporter le fichier `.st`. |
-| **2. L'automate virtuel (PLC)** | **OpenPLC Runtime** | Image Docker officielle qui exécute le programme compilé en boucle (cycle de scan) et expose ses entrées/sorties sur le réseau via **Modbus TCP** (port `502`). |
-| **3. L'usine virtuelle** | **Simulateur Python + Interface Web** *(ou **FUXA**)* | Conteneur Docker qui simule la physique de la machine (convoyeur, capteurs, vérins, température) et lit/écrit dans OpenPLC via Modbus TCP. |
+## 1. Mise en place de l'usine virtuelle
 
----
-
-## 2. Architecture de l'usine virtuelle
-
-###  Usine animée en Web (`Python` + `HTML5 Canvas/JS`) — 
-
-* **Côté backend (`Python` + `pymodbus`) :** Une boucle tourne toutes les 20 ms. Elle fait avancer des boîtes ou des bouteilles sur un convoyeur virtuel, calcule la température d'un four ou le niveau d'un réservoir, envoie l'état des capteurs à OpenPLC via Modbus TCP, et lit en retour les ordres de l'automate (démarrer le moteur, pousser le vérin d'éjection, allumer l'alarme).
-* **Côté visuel (Navigateur sur `localhost:8000`) :** Une page web reliée en WebSocket affiche le convoyeur animé en temps réel (en HTML5 Canvas ou SVG), avec des boutons permettant de provoquer des pannes en direct (ex. : *« Envoyer une pièce défectueuse »*, *« Simuler une surchauffe »*, *« Bloquer un capteur »*).
-* **Avantage pour le labo :** Tout tient dans un seul `docker compose up`. L'étudiant ouvre simplement son navigateur pour voir son code automate piloter l'usine en direct.
+Afin de simplifier l'atelier et de se concentrer sur l'essentiel, une très grande partie du travail est deja complétée pour vous. Ce qu'il vous restera à faire:
+1. Configurer (en partie) la connexion entre openPLC editor et le conteneur docker de l'usine.
+2. Écrire le code en Structured text qui gère toutes les entrées/sorties de l'usine.
+3. Tester en temps réel le code que vous avez écrit à l'aide de l'interface web de l'usine.
 
 
-{{% /expand %}}
+Commencez par vous créer un répertoire de travail vide. Ex: AtelierPLC.  
+Clonez le dépot git à l'intérieur: https://github.com/JeremiePrevost0/UsinePLC
+
+Ouvrez un terminal dans le répertoire et lancez:
+
+```powershell
+cd factory-web
+npm install
+npm start
+```
+(Note: vous aurez besoin de **Node.js** (v18+) installé sur votre machine)
+
+Ouvrez ensuite **`http://localhost:3000`** dans votre navigateur :
+- Vous pouvez basculer temporairement sur **`Test Manuel`** (en haut à droite) pour actionner le moteur et le vérin à la souris et observer la réaction des capteurs.
+
+La partie mini-usine web de l'atelier tourne maintenant. Cependant, il n'y a toujours pas de connexion avec openPLC.
+
+## 2. Lancer OpenPLC Runtime v4
+
+Prérequis : **Docker Desktop** lancé + **OpenPLC Editor v4** installé sur Windows (`https://autonomylogic.com/products/openplc`).
+
+Sur linux : **Docker** installé + OpenPLC Editor v4 installé.  
+Pour installer OpenPLC Editor sur linux: 
+1. Télécharger le .AppImage sur le site officiel (scroller plus bas et choisir Linux x64 dans other platforms) : https://autonomylogic.com/products/openplc
+2. Rendez-le exécutable et lancez-le :
+```bash
+chmod +x OpenPLC*Editor*.AppImage
+./OpenPLC*Editor*.AppImage
+```
+
+Ouvrez un nouveau terminal a la racine du projet et lancez :
+
+```powershell
+cd plc-openplc
+docker compose up -d
+```
+
+Le Runtime écoute sur **`localhost:8443`** (pour recevoir vos programmes depuis OpenPLC Editor v4) et peut joindre le serveur Modbus de l'usine via **`host.docker.internal:5020`**.
