@@ -32,11 +32,11 @@ Ouvrez ensuite **`http://localhost:3000`** dans votre navigateur :
 
 La partie mini-usine web de l'atelier tourne maintenant. Cependant, il n'y a toujours pas de connexion avec openPLC.
 
-## 2. Lancer OpenPLC Runtime v4
+## 2. Lancer OpenPLC Runtime v4 et configurer OpenPLC editor
 
-Prérequis : **Docker Desktop** lancé + **OpenPLC Editor v4** installé sur Windows (`https://autonomylogic.com/products/openplc`).
+Prérequis : **Docker Desktop** lancé + **OpenPLC Editor v4** installé sur Windows : https://autonomylogic.com/products/openplc.
 
-Sur linux : **Docker** installé + OpenPLC Editor v4 installé.  
+Sur linux : **Docker engine** installé + OpenPLC Editor v4 installé.  
 Pour installer OpenPLC Editor sur linux: 
 1. Télécharger le .AppImage sur le site officiel (scroller plus bas et choisir Linux x64 dans other platforms) : https://autonomylogic.com/products/openplc
 2. Rendez-le exécutable et lancez-le :
@@ -45,11 +45,70 @@ chmod +x OpenPLC*Editor*.AppImage
 ./OpenPLC*Editor*.AppImage
 ```
 
-Ouvrez un nouveau terminal a la racine du projet et lancez :
+---
 
+### Étape 1 - Lancer le conteneur docker du runtime openPLC
+
+Ouvrez un nouveau terminal a la racine du projet et lancez :
 ```powershell
 cd plc-openplc
 docker compose up -d
 ```
 
 Le Runtime écoute sur **`localhost:8443`** (pour recevoir vos programmes depuis OpenPLC Editor v4) et peut joindre le serveur Modbus de l'usine via **`host.docker.internal:5020`**.
+
+Vérifiez que le conteneur tourne : 
+```powershell
+docker ps
+```
+
+Vous devez voir le conteneur openplc-runtime-v4 actif avec le port 8443 exposé.
+
+### Etape 2 - OpenPLC editor
+
+- Téléchargez et installez OpenPLC Editor v4 depuis le site officiel d'Autonomy Logic : https://autonomylogic.com/products/openplc
+
+- Lancez OpenPLC Editor et cliquez sur New Project
+- Selectionnez PLC project pour le type de projet
+- Donnez un nom au projet et créez un nouveau répertoire vide pour le projet
+- Selectionnez Structured Text pour le language et mettez 20ms pour l'interval du cycle (T#20ms) puis cliquez sur create project
+- Naviguez dans File -> Import PLCopen XML
+- Selectionnez le fichier Main.xml situé à la racine du dépot git de départ (Ce fichier contient la table des variables que vous utiliserez pour coder)
+
+Ensuite, il faut configurer la liaision modbus TCP :
+
+Dans la barre latérale gauche d'OpenPLC Editor v4 (explorateur du projet), cliquez sur le bouton + en haut et sélectionnez Remote Device. Renseignez:
+
+- Device name : UsineVirtuelle
+- Protocol : Modbus
+
+Cliquez sur create
+
+Dans l'onglet UsineVirtuelle : 
+- Transport : TCP/IP
+- IP Address : host.docker.internal (cette adresse spéciale permet au conteneur Docker OpenPLC de joindre le port 5020 de votre Windows)
+- Port : 5020
+- Timeout : 1000 ms
+- Slave ID : 1
+
+Ensuite, dans la section IO tag Mapping plus bas, cliquez sur import et selectionnez le fichier UsineVirtuelle-io-groups.csv à la racine du dépot git.
+
+Faites un ctrl + s puis dirigez-vous vers Device -> Configuration. Remplissez les champs : 
+- Device : OpenPLC Runtime v4
+- IP Address : localhost
+
+Cliquez sur connect. On vous demande de vous login: Entrez admin dans le champ username et dans le champ password, puis cliquez sur login.
+
+Dans la barre tout a gauche, cliquez sur l'icone de dossier avec une fleche vers le bas, puis faite Clean build and upload.
+
+Lorsque la console affiche compilation complete, retournez dans votre navigateur sur localhost:3000
+
+Si vous avez correctement fait ces étapes, vous devriez voir OpenPLC Connecté (:5020 · Polling actif) en haut de la page et le nombre de trames devrait augmenter rapidement.
+
+Vous etes maintenant pret a programmer le plc en Structured Text.
+
+## 3. Exercices à compléter en Structured Text
+
+
+
+
