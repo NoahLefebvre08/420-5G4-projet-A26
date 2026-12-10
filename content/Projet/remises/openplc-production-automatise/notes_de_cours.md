@@ -6,7 +6,6 @@ weight = 2
 
 {{% expand title = "Plan de structure des notes de cours"%}}
 
-    <details>
 <summary>📋 Plan détaillé des notes de cours : PLC, OpenPLC et usine virtuelle (3 000 à 3 950 mots)</summary>
 
 # Des panneaux de relais à l'usine virtuelle : comprendre les PLC et OpenPLC
@@ -101,6 +100,43 @@ weight = 2
 - [Norme officielle IEC 61131-3:2025](https://webstore.iec.ch/en/publication/68533) et [PLCopen](https://www.plcopen.org/standards/logic/iec-61131-3/)
 - [NIST SP 800-82 Rev. 3 — Guide to OT Security](https://csrc.nist.gov/pubs/sp/800/82/r3/final)
 
-</details>
 
 {{% /expand %}}
+
+
+
+
+### Les PLC(Programmable Logic Controller) ou API(automate programmable industriel)
+
+Tout d'abord, il est important de comprendre c'est quoi un PLC.
+
+Un plc ou (Programmable Logic Controller), est un petit ordinateur qui est capable d'effectuer des sorties preprogrammer sur le base d'entrer et sur une ensemble de regles specifique et differente selon le besoin.
+Que ca soit dans une application commercial ou industriel, les plc sont autant utiliser pour controller des systemes avec des petites intervention manuelle qui prend des simples commandes comme marche/arret, qu'avec des systemes bien plus plus complexe qui prend en compte des calculs, des sequances specifique une logique particuliere.
+
+<img src="fonctionnement_plc.jpg" onerror="this.onerror=null;this.src='../fonctionnement_plc.jpg';" alt="Du contrôle simple à l'automatisation complexe avec un PLC" style="max-width: 100%; height: auto; border-radius: 8px;">
+
+### Contexte historique des Programmable Logic Controller.
+
+## Pouquoi et comment les plc sont apparue ?
+ 
+**Durant le debut des annees 1950-1960:**
+
+
+Avant l'apparition des plc les usines de l'epoque utilisait des outils qui serait aujourd'hui consider comme les encetres des plcs. parmis ces encien outiles on peut nommer **les minuteries a came**, **les relais** et **des controleurs en boucles fermee et des sequenceurs comme logique de commande pour la fabrication**.
+
+Ces systemes etais faite avec des cables , se qui rendait le controle de ces machines/systemes tres dure et compliquer car il fallais constament faire du recablage et de mettre a jour les documentation. En plus de ca il etais possible qu'un simple fil soit a la mauvaise place pour que le systeme soit defectueux.
+
+C'est en esseyant de corriges ces defaut de fonctionnement que les premiere essaie d'utiliser des ordinateurs pour remplacer les panneaux de relais.
+Le probelem , c'est que les ordinateurs de l'epoque etais fragiles et comme les ordinateurs personelle d'aujourd'hui, reagissait mal au condition des usines avec la chaleur, la poussiere, les vibreation et les nombreuses coupure de courant que les usines subissait.
+Un autre probleme qu'avant ces systemes est que a la place d'avoir besoins d'electicien pour arranger les fils, les usines avait besoin de programmeur pour regler et reparer les systemes.
+
+
+**Debut des annees 1970:** 
+
+Face a l'echec de ces systemes,  la compagnie Genaral Motors , on commander et demander la creation d'une machine avec des specifications particuliere.
+Se contrat a ete pris par une compagnie sous le nom de **Bedford Associates** ou travaillait un certain **Richard E. Morley.** qui est aujoud'hui connu comme le pere des plc.
+Effectivement, c'est avec l'aide de son equipe que Richard E. Morley, on fabriquer le premiere plc, un ordinateur specialise et plus rebuste que jamais. 
+Elle a ete non selement penser pour survivre les conditions difficiles des usines mais aussi pour etre facilmeent programmable par des electriciens principalement grace au language **Ladder** qui est capable d'imiter les enciens schemeas de relais.
+
+C'est ainsi que la production des premieres Modicon 084 qui est.
+
