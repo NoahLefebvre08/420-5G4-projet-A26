@@ -61,4 +61,6 @@ LIGHT_YELLOW := NOT LIGNE_EN_MARCHE AND ESTOP_OK;
 
 <img src="openPlc.png" onerror="this.onerror=null;this.src='../openPlc.png';" alt="Du contrôle simple à l'automatisation complexe avec un PLC" style="max-width: 100%; height: auto; border-radius: 8px;">
 
+### Démonstration atelier
+
 
