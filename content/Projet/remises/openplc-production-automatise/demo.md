@@ -32,3 +32,25 @@ weight = 2
 
 
 
+### Logique controller et preprogrammer :
+
+- Ladder diagramme
+
+- Function block diagramme
+
+- Sequential Function Chart
+
+- Instruction List
+
+- Structured Text
+
+
+
+### Structued Text 
+
+```
+LIGNE_EN_MARCHE := (LIGNE_EN_MARCHE OR BTN_START) AND (NOT BTN_STOP) AND ESTOP_OK;
+MOTOR_CONV := LIGNE_EN_MARCHE;
+LIGHT_GREEN := LIGNE_EN_MARCHE;
+LIGHT_YELLOW := NOT LIGNE_EN_MARCHE AND ESTOP_OK;
+```
