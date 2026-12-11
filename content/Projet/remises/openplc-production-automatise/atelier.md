@@ -103,11 +103,34 @@ Dans la barre tout a gauche, cliquez sur l'icone de dossier avec une fleche vers
 
 Lorsque la console affiche compilation complete, retournez dans votre navigateur sur localhost:3000
 
-Si vous avez correctement fait ces étapes, vous devriez voir OpenPLC Connecté (:5020 · Polling actif) en haut de la page et le nombre de trames devrait augmenter rapidement.
+Si vous avez correctement fait ces étapes, vous devriez voir OpenPLC Connecté (:5020 · Polling actif) en haut de la page et le nombre de trames devrait augmenter rapidement. La lumiere jaune de la colonne lumineuse devrait aussi être allumée.
 
 Vous etes maintenant pret a programmer le plc en Structured Text.
 
 ## 3. Exercices à compléter en Structured Text
+
+(les exercices doivent etre suivis dans l'ordre)
+
+### Exercice 1
+
+Dans cet exercice, vous allez piloter la mise en service de base de la ligne :
+
+1. **Mise en marche** : Lorsque l'opérateur clique sur le bouton MARCHE (`BTN_START`), la ligne passe en état « En Service » et continue de tourner même quand l'opérateur relâche le bouton.
+2. **Arrêt normal** : Lorsque l'opérateur clique sur le bouton **ARRÊT** (`BTN_STOP`), la ligne s'arrête immédiatement. *(Priorité à l'arrêt : si quelqu'un appuie sur Marche et Arrêt en même temps, la ligne doit s'arrêter)*
+3. **Sécurité de base Arrêt d'Urgence** : Si l'arret d'urgence n'est pas armé (`ESTOP_OK` vaut `FALSE`), la ligne ne doit ni démarrer ni rester en marche.
+4. **Pilotage du moteur et des voyants** :
+   - Tant que la ligne est « En Service », le moteur du tapis (`MOTOR_CONV`) tourne et la lumiere verte (`LIGHT_GREEN`) est allumé.
+   - Lorsque la ligne est à l'arrêt (et que l'Arrêt d'Urgence est normal/armé), la lumiere orange (`LIGHT_YELLOW`) s'allume pour indiquer « Machine sous tension en attente ».
+
+## 2. Les variables dont vous avez besoin
+
+Vérifiez dans votre table des variables d'OpenPLC Editor v4 que vous avez bien :
+- Les entrées : `BTN_START`, `BTN_STOP`, `ESTOP_OK`
+- Les sorties : `MOTOR_CONV` , `LIGHT_GREEN` , `LIGHT_YELLOW` 
+- Vous allez devoir ajouter une variable interne dans la table des variable qui mémorisera l'état de la ligne (en marche/en arret)
+- Par exemple `LigneEnMarche` (type `BOOL`, location `Vide` valeur initiale `FALSE`)
+
+*(Pourquoi utiliser cette variable pour gérer l'état de la ligne plutôt que simplement mettre le moteur `MOTOR_CONV` à true ou false ? Car il se peut que plus tard, on ait besoin de mettre en pause le tapis pendant 1 seconde le temps que le bras pousse une boite défectueuse, tout en gardant en mémoire que la ligne est toujours en marche. Séparer l'état de la ligne et la commande physique du moteur est une très bonne habitude d'automaticien.)*
 
 
 
