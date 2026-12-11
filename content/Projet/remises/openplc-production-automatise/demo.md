@@ -34,9 +34,9 @@ weight = 2
 
 ### 5 languages de programmation des plcs :
 
-- Ladder diagramme
+- Ladder diagram
 
-- Function block diagramme
+- Function block diagram
 
 - Sequential Function Chart
 
