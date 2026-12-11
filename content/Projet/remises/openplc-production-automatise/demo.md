@@ -32,7 +32,7 @@ weight = 2
 
 
 
-### Logique controller et preprogrammer :
+### 5 languages de programmation des plcs :
 
 - Ladder diagramme
 
@@ -46,7 +46,7 @@ weight = 2
 
 
 
-### Structued Text 
+### Exemple de Structured Text :
 
 ```
 LIGNE_EN_MARCHE := (LIGNE_EN_MARCHE OR BTN_START) AND (NOT BTN_STOP) AND ESTOP_OK;
