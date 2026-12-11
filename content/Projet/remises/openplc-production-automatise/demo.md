@@ -28,7 +28,7 @@ weight = 2
 
 ### Cycle de scrutation
 
-<img src="cycleDeScrutation.png" onerror="this.onerror=null;this.src='../cycleDeScrutation';" alt="Cycle de Scrutation" style="max-width: 100%; height: auto; border-radius: 8px;">
+<img src="cycleDeScrutation.png" onerror="this.onerror=null;this.src='../cycleDeScrutation.png';" alt="Cycle de Scrutation" style="max-width: 100%; height: auto; border-radius: 8px;">
 
 
 
