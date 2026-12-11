@@ -165,3 +165,55 @@ De plus, le coût du matériel ainsi que celui des logiciels qui venaient sous f
 Finalement, le fait que les systèmes et logiciels de l'époque étaient des systèmes fermés (qui ne montraient pas les schémas de production, l'intégralité du code utilisé ou le firmware) faisait en sorte que les gens en charge de la cybersécurité avaient très peu de moyens pour penser à des défenses.
 
 Toutes ces contraintes ont mené à l'apparition de systèmes open source pour venir concurrencer les producteurs de l'époque et c'est aussi le cas avec Thiago Alves qui, pour un projet de fin d'études en ingénierie électrique, décida de créer OpenPLC, une plateforme open source d'automatisation industrielle qui a aidé et qui est vite devenue la plateforme la plus utilisée dans le monde de l'automatisation grâce à son respect des normes de l'industrie, son accessibilité hors pair et sa compatibilité avec la plupart des grands langages de contrôle automatisé.
+
+
+
+
+## Comment est ce que openPlc est utilise concretement dans le monde de l'automatisation ?
+
+
+
+### Les bases : 
+
+Dans cette partie nous aller parler de plusieurs concept theorique qui v'ont etre esentiel pour la bonne realiser de latelier qui vous aller devoir faire.
+
+
+#### Cycles de scrutation.
+
+Le cycles de scutation est on concept fondamental du fonctionnement des plc.
+
+En effet, les plc ne surveille pas ses entrer sans arret, c'est a la place un cycle durant generalement entre 5 a 15 ms et qui comporte 3 etapes discteint.
+
+1. lire chaque entre en memoire : 
+
+- Au debut du cycle , le processeur lit l'etat electrique de toutes les entrer cables sur les modules d'E/S.
+
+{{% expand title = "exemple d'entrer cables : "%}}  
+
+Les entrer sont trier entre 2 categories.
+
+Les TOR ( Tout ou rien ) : 
+Ici les etat possile pour les entrers c'est 0 ou 1 parce que le bouton peut selement etre ouvert ou pas.
+
+- boutons poussoirs
+- Interupteur de fin de course
+- capteur de proximite
+
+
+
+Les capteur analogique : 
+
+Contrairement au TOR , les capteur analogique peuvent avoir des etas bien plus charge avec des des valeurs comme la pression, la chaleur.
+
+
+- capteur chaleur
+- capteur lumiere
+- capteur de son
+- capteur de pression
+
+
+{{% /expand %}}
+
+Ensuite ces etas sont convertie en donnees et sont enregistrer dans dans la ram du plc , plus precisement dans la partie nommee la table image des entres.
+Cette pratique est essentille pour ne pas rencontrer le probeme 
+
