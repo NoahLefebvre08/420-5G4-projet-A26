@@ -1,16 +1,13 @@
-+++
-title = "Atelier"
-weight = 3
-+++
+# Atelier
 
-## Résultat final attendu: 
+### Aperçu du résultat final attendu: 
 
-(gif de lusine en marche)
+![demo usine](./ExempleUsineGif.gif)
 
 ## 1. Mise en place de l'usine virtuelle
 
 Afin de simplifier l'atelier et de se concentrer sur l'essentiel, une très grande partie du travail est deja complétée pour vous. Ce qu'il vous restera à faire:
-1. Configurer (en partie) la connexion entre openPLC editor et le conteneur docker de l'usine.
+1. Configurer (en partie) la connexion entre openPLC editor, openPLC runtime et l'interface web de l'usine.
 2. Écrire le code en Structured text qui gère toutes les entrées/sorties de l'usine.
 3. Tester en temps réel le code que vous avez écrit à l'aide de l'interface web de l'usine.
 
@@ -36,7 +33,7 @@ La partie mini-usine web de l'atelier tourne maintenant. Cependant, il n'y a tou
 
 Prérequis : **Docker Desktop** lancé + **OpenPLC Editor v4** installé sur Windows : https://autonomylogic.com/products/openplc.
 
-Sur linux : **Docker engine** installé + OpenPLC Editor v4 installé.  
+Sur linux : **Docker** installé + OpenPLC Editor v4 installé. 
 Pour installer OpenPLC Editor sur linux: 
 1. Télécharger le .AppImage sur le site officiel (scroller plus bas et choisir Linux x64 dans other platforms) : https://autonomylogic.com/products/openplc
 2. Rendez-le exécutable et lancez-le :
@@ -77,7 +74,7 @@ Vous devez voir le conteneur openplc-runtime-v4 actif avec le port 8443 exposé.
 
 Ensuite, il faut configurer la liaision modbus TCP :
 
-Dans la barre latérale gauche d'OpenPLC Editor v4 (explorateur du projet), cliquez sur le bouton + en haut et sélectionnez Remote Device. Renseignez:
+Dans la barre latérale gauche d'OpenPLC Editor v4 (explorateur du projet), cliquez sur le bouton **+** en haut et sélectionnez Remote Device. Renseignez:
 
 - Device name : UsineVirtuelle
 - Protocol : Modbus
@@ -86,20 +83,20 @@ Cliquez sur create
 
 Dans l'onglet UsineVirtuelle : 
 - Transport : TCP/IP
-- IP Address : host.docker.internal (cette adresse spéciale permet au conteneur Docker OpenPLC de joindre le port 5020 de votre Windows)
+- IP Address : host.docker.internal (cette adresse spéciale permet au conteneur Docker OpenPLC de joindre le port 5020 de votre machine)
 - Port : 5020
 - Timeout : 1000 ms
 - Slave ID : 1
 
 Ensuite, dans la section IO tag Mapping plus bas, cliquez sur import et selectionnez le fichier UsineVirtuelle-io-groups.csv à la racine du dépot git.
 
-Faites un ctrl + s puis dirigez-vous vers Device -> Configuration. Remplissez les champs : 
+Faites un **ctrl + s** puis dirigez-vous vers Device -> Configuration. Remplissez les champs : 
 - Device : OpenPLC Runtime v4
 - IP Address : localhost
 
-Cliquez sur connect. On vous demande de vous login: Entrez admin dans le champ username et dans le champ password, puis cliquez sur login.
+Cliquez sur connect. On vous demande de vous login: Entrez **admin** dans tous les champs, puis cliquez sur login.
 
-Dans la barre tout a gauche, cliquez sur l'icone de dossier avec une fleche vers le bas, puis faite Clean build and upload.
+Dans la barre tout a gauche, cliquez sur l'icone de dossier avec une fleche vers le bas, puis faite **Clean build and upload**.
 
 Lorsque la console affiche compilation complete, retournez dans votre navigateur sur localhost:3000
 
@@ -107,31 +104,92 @@ Si vous avez correctement fait ces étapes, vous devriez voir OpenPLC Connecté 
 
 Vous etes maintenant pret a programmer le plc en Structured Text.
 
-## 3. Exercices à compléter en Structured Text
+## 3. Exercices à compléter en Structured Text (les exercices doivent etre suivis dans l'ordre)
 
-(les exercices doivent etre suivis dans l'ordre)
+Consultez les notes de cours sur Structured Text pour vous aider: [Guide Structured Text](./notes_de_cours.md)
 
 ### Exercice 1
 
 Dans cet exercice, vous allez piloter la mise en service de base de la ligne :
 
-1. **Mise en marche** : Lorsque l'opérateur clique sur le bouton MARCHE (`BTN_START`), la ligne passe en état « En Service » et continue de tourner même quand l'opérateur relâche le bouton.
-2. **Arrêt normal** : Lorsque l'opérateur clique sur le bouton **ARRÊT** (`BTN_STOP`), la ligne s'arrête immédiatement. *(Priorité à l'arrêt : si quelqu'un appuie sur Marche et Arrêt en même temps, la ligne doit s'arrêter)*
+1. **Mise en marche** : Lorsque l'opérateur clique sur le bouton MARCHE (`BTN_START`), la ligne passe en état de marche et continue de tourner même quand l'opérateur relâche le bouton.
+2. **Arrêt normal** : Lorsque l'opérateur clique sur le bouton **ARRÊT** (`BTN_STOP`), la ligne s'arrête immédiatement.
 3. **Sécurité de base Arrêt d'Urgence** : Si l'arret d'urgence n'est pas armé (`ESTOP_OK` vaut `FALSE`), la ligne ne doit ni démarrer ni rester en marche.
-4. **Pilotage du moteur et des voyants** :
-   - Tant que la ligne est « En Service », le moteur du tapis (`MOTOR_CONV`) tourne et la lumiere verte (`LIGHT_GREEN`) est allumé.
-   - Lorsque la ligne est à l'arrêt (et que l'Arrêt d'Urgence est normal/armé), la lumiere orange (`LIGHT_YELLOW`) s'allume pour indiquer « Machine sous tension en attente ».
+4. **Pilotage du moteur et des voyants (lumières)** :
+   - Tant que la ligne est en marche, le moteur du tapis (`MOTOR_CONV`) tourne et la lumiere verte (`LIGHT_GREEN`) est allumé.
+   - Lorsque la ligne est à l'arrêt (et que l'Arrêt d'Urgence est normal/armé), la lumiere orange (`LIGHT_YELLOW`) s'allume pour indiquer "machine sous tension en attente".
 
-## 2. Les variables dont vous avez besoin
+### Les variables dont vous avez besoin
 
 Vérifiez dans votre table des variables d'OpenPLC Editor v4 que vous avez bien :
 - Les entrées : `BTN_START`, `BTN_STOP`, `ESTOP_OK`
 - Les sorties : `MOTOR_CONV` , `LIGHT_GREEN` , `LIGHT_YELLOW` 
-- Vous allez devoir ajouter une variable interne dans la table des variable qui mémorisera l'état de la ligne (en marche/en arret)
-- Par exemple `LigneEnMarche` (type `BOOL`, location `Vide` valeur initiale `FALSE`)
+- Vous allez devoir ajouter une variable interne dans la table des variable qui mémorisera l'état de la ligne (marche/arrêt)
+- Par exemple `LigneEnMarche` (type `BOOL`, location `Vide` valeur initiale **FALSE**)
 
-*(Pourquoi utiliser cette variable pour gérer l'état de la ligne plutôt que simplement mettre le moteur `MOTOR_CONV` à true ou false ? Car il se peut que plus tard, on ait besoin de mettre en pause le tapis pendant 1 seconde le temps que le bras pousse une boite défectueuse, tout en gardant en mémoire que la ligne est toujours en marche. Séparer l'état de la ligne et la commande physique du moteur est une très bonne habitude d'automaticien.)*
+*(Pourquoi utiliser une variable pour gérer l'état de la ligne plutôt que simplement mettre le moteur `MOTOR_CONV` à true ou false ? Car il se peut que plus tard, on ait besoin de mettre en pause le tapis pendant 1 seconde le temps que le bras pousse une boite défectueuse, tout en gardant en mémoire que la ligne est toujours en marche. C'est une bonne habitude de séparer l'état de la ligne et la commande physique du moteur.)*
 
+<details>
+<summary>Solution :</summary>
+
+```iecst
+LIGNE_EN_MARCHE := (LIGNE_EN_MARCHE OR BTN_START) AND (NOT BTN_STOP) AND ESTOP_OK;
+MOTOR_CONV := LIGNE_EN_MARCHE;
+LIGHT_GREEN := LIGNE_EN_MARCHE AND ESTOP_OK;
+LIGHT_YELLOW := NOT LIGNE_EN_MARCHE AND ESTOP_OK;
+```
+
+Cette solution est un exemple. Il y a d'autres façons d'arriver au même résultat.
+</details>
+
+### Exercice 2
+
+Pour l'instant, votre tapis transporte toutes les boîtes jusqu'au bac **`SORTIE OK`** tout à droite, y compris les **boîtes oranges défectueuses** . Vous avez peut-être remarqué l'alerte rouge sous le dessin : *" X boîte(s) défectueuse(s) non triée(s) ! "*.
+
+Dans cet exercice, vous allez automatiser le poste de tri pour que le vérin pousseur sépare les boites défectueuses des bonnes boites.
+
+On veut 
+
+### Observer la mécanique du poste de tri
+
+Au centre du tapis se trouvent deux équipements alignés verticalement :
+1. **Les deux capteurs lasers d'inspection** :
+   - `SENS_INSPECT` : passe à **TRUE** dès qu'une boîte (bonne ou mauvaise) est présente devant le vérin.
+   - `SENS_DEFECT` : passe à **TRUE** seulement si la boîte présente au poste de tri est défectueuse.
+2. **Le vérin pneumatique pousseur à rappel** :
+   - Quand vous mettez `ACT_PUSHER` à **TRUE**, la tige sort vers le bas et pousse la boîte hors du tapis dans le Bac de Rejet.
+   - Quand la tige atteint le bout de sa course, le capteur de fin de course `PUSHER_EXTENDED` passe à **TRUE**.
+   - Quand vous remettez `ACT_PUSHER` à **FALSE**, un ressort interne ramène automatiquement la tige a sa position initiale (`PUSHER_EXTENDED` repasse alors à **FALSE**).
+
+#### Imaginer la séquence d'éjection
+
+On pourrait penser à écrire simplement `ACT_PUSHER := SENS_DEFECT;`.
+Essayez de vous l'imaginer :
+Dès que le vérin commence à pousser la boîte hors du laser, `SENS_DEFECT` retombe aussitôt à **FALSE** alors que la boîte n'est poussée qu'à moitié. Le vérin rentrerait trop tôt et laisserait la boîte en travers du tapis.
+
+Aussi, si le tapis continue d'avancer à pleine vitesse pendant l'action du vérin, une nouvelle boîte pourrait percuter la tige encore en mouvement et sortir du tapis.
+
+(Noter que dans pour des raisons de limitations de la simulation, le code `ACT_PUSHER := SENS_DEFECT;` marche dans notre usine web. Cependant, nous voulons imiter le codage d'un vrai plc dans une vrai usine, alors il vous faudra trouver une solution plus élaboré pour réussir l'atelier.)
+
+<details>
+<summary>Solution :</summary>
+
+### Approche 1 (variable d'état)
+
+C'est l'approche la plus simple et la plus directe. On ajoute une nouvelle variable d'état dans la table des variables (ici EJECTION_EN_COURS) et on l'active quand il y a une boite defectueuse détectée à condition que la ligne soit en marche et que le vérin ne soit pas déja étendu. On réinitialise l'éjection seulement quand le vérin est étendu (fin de l'éjéction) ou que la ligne n'est plus en marche.
+
+```iecst
+IF LIGNE_EN_MARCHE OR NOT PUSHER_EXTENDED then
+EJECTION_EN_COURS := SENS_DEFECT AND SENS_INSPECT;
+else
+EJECTION_EN_COURS := FALSE;
+end_if
+
+ACT_PUSHER := EJECTION_EN_COURS;
+```
+
+Cette solution est un exemple. Il y a d'autres façons d'arriver au même résultat.
+</details>
 
 
 
