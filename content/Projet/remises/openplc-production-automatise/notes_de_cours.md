@@ -165,7 +165,7 @@ De plus, le coût du matériel ainsi que celui des logiciels qui venaient sous f
 
 Finalement, le fait que les systèmes et logiciels de l'époque étaient des systèmes fermés (qui ne montraient pas les schémas de production, l'intégralité du code utilisé ou le firmware) faisait en sorte que les gens en charge de la cybersécurité avaient très peu de moyens pour penser à des défenses.
 
-Toutes ces contraintes ont mené à l'apparition de systèmes open source pour venir concurrencer les producteurs de l'époque et c'est aussi le cas avec Thiago Alves qui, pour un projet de fin d'études en ingénierie électrique, décida de créer OpenPLC, une plateforme open source d'automatisation industrielle qui a aidé et qui est vite devenue la plateforme open source la plus utilisée dans le monde de l'automatisation grâce à son respect des normes de l'industrie, son accessibilité hors pair et sa compatibilité avec la plupart des grands langages de contrôle automatisé.
+<span id="presentation-openplc"></span>Toutes ces contraintes ont mené à l'apparition de systèmes open source pour venir concurrencer les producteurs de l'époque et c'est aussi le cas avec Thiago Alves qui, pour un projet de fin d'études en ingénierie électrique, décida de créer OpenPLC, une plateforme open source d'automatisation industrielle qui a aidé et qui est vite devenue la plateforme open source la plus utilisée dans le monde de l'automatisation grâce à son respect des normes de l'industrie, son accessibilité hors pair et sa compatibilité avec la plupart des grands langages de contrôle automatisé.
 
 
 
@@ -345,7 +345,69 @@ Pour que le client et le serveur se comprennent, Modbus sépare la mémoire de c
 
 - **Holding Registers (Registres de maintien)** — *16 bits (nombre entier), Lecture / Écriture* : Ce sont aussi des valeurs sur 16 bits, mais cette fois on peut les lire et les modifier. C'est très pratique pour lire ou changer une consigne, comme la vitesse d'un moteur ou un seuil de déclenchement.
 
-Aussi , avec chaque requete qui est envoyer, il y a aussi un **Code de fonction** qui est 
+Aussi , avec chaque requete qui est envoyer, il y a aussi un **Code de fonction** qui est la facons d'on on indique quelle est l'action qui est voulu. par exemple, FC03 pour lire des Holding register ou FC05 pour ecrire un coil.
+
+### Les varitantes RTU, ASCII et TCP  
+
+Lors qu'il faut faire ou envoyer une requete Modbus, il faut penser a la facons et la maniere dont on va envoyer cette requetes. Pour prendre une decision sur comment on va faire cette envoi il y a plusieurs parametre et critere a prendre en compte.
+
+- Les ports disponibles sur tes appareils
+- La distance et la topologie du câblage
+- Le nombre d'appareils qui posent des questions (clients)
+- La fréquence des requêtes et le volume de données
+- Le budget et la simplicité d'installation
+- L'environnement électromagnétique
+- La cybersécurité et l'isolement
+
+Maintenant que les parametre et critere a prendre en compte sont etablies, je vais vous expliquer et vous presentes les principals manieres disponible d'envoyer ces requetes, en fesant un lien avec quelle parametre chacuns de ces moyens remplient et en donnant des exemples claires.
+
+**Modbus RTU** 
+
+Ici, tous les appareils sont branchés en chaîne sur un simple câble électrique à deux fils. Un seul appareil parle a la fois pour eviter que les signaux ne se melanges. On utilise une requete modbus RTU dans losrqu'il y a des parametre physique et couteuse comme avec les grande installation comme un parce ou on a besoin de 20 a 30 capteur de temperature qui serait doivent etre eparpiller sur une grande surface. Un seul cable a deux fils peux etre passe en guirlande sur 500 mettre facilement et la ou un petit capteur a 30 na pas la place et la puissance pour une carte reseau , il peux tres bien fonctionner avec une puce de serie RTU.
+
+
+**Modbus  ASCII** 
+C'est exactement le même principe et le même câble que RTU, sauf qu'au lieu d'envoyer le message en binaire compact, on l'envoie sous forme de caractères lisibles par un humain (des lettres et des chiffres classiques).
+
+Pour donner un exemple , on peux imaginer que ce type de requete modbus serait plus utiliser dans une vielle usine ou la technologie du RTU pourrait faire bogger le vieux materiel qui pourrait se trouver dans cette usine et ainsi couper la communication.
+Pour etre precis dans se qui se passerait losqu'on parle de "Bogue" : 
+c'est que Modbus RTU utilise le siclence pour detecter la fin du message et puisque dans certaines technologie enciennes comme une radio a tandance a faires des pauses pendant l'envoi, alors la pause pourrait donner un fausse indication que le message est fini et risque de couper la communication.
+Avec ASCII, le message a un debut et une fin defini et donc ne laisse aucune marge d'arreur losqu'on a affaire avec des systemes de communications moins modernes ou lents.
+
+**Modbus TPC** 
+
+Ici, ce n'est plus un  câble série et on fait passer exactement les mêmes ordres Modbus sur un réseau informatique classique (câble Ethernet RJ45, switch, routeur la même technologie qu'on ordi)
+
+C'est d'ailleur cette methode que nous aller expliquer en detail puisque contrairement au autre, vous aller l'utiliser. Effectivement dans le contexte de notre atelier qui porte sur Une usine vertuelle qui va utiliser un plc virtuelle, vous aller devoir faire une connexion modbus TPC. Avant de continuer dans les specifications du fonctionnement de la requetes Modbus TPC que vous aller devoir utiliser, il faut vous presenter les outils que nous aller avoir besoin pour tout le reste du projet.
+
+### OpenPlc 
+
+OpenPlc , comment expliquer dans la partie histoire et contextuelles des notes de cours qui vous pouvez retrouver ici [↑](#presentation-openplc) OpenPlc est plateform logicelle open source d'automate programmable industriel qui est avant tout concus pour programmer, simuler et executer des logiques d'automatisation. 
+
+#### Open Plc Editor/IDE
+Comme avec vsCode openPlc a un code editor qui permet d'ecrire la logique que l'on veux. C'est dans ce texte editor que vous aller ecrire le code de logique de l'usine pour completer l'atelier.
+
+#### Open Plc runtime V4
+Si openPlc editor est la vsCode , alors openPlc RunTime serait un serveur.
+C'est aussi RunTime qui execute la logique compile, qui gere les controlleurs visuels et tout le reste du materiere compatible et connecte.
+
+Maintenant que vous avez une petite idde de ces deux outils , je veux vous faire comprendre le role de ceux-ci dans notre atelier se qui devrait vous eclarer grandement sur leur fonctionnement general, leur utilite mais sourtout pousser votre comprension de qu'est ce quils sont reelement.
+
+Dans notre atelier, il y a 3 chose qui travaille ensemle.
+
+**1 : OpenPlc Editor** 
+C'est comme deja expliquer la ou vous aller ecrire votre code qui servera de logique automatise pour faire fonctionner l'usine en fonction de se qui vous lui demander. C'est la ou vous devrez configurer les adresses et une fois pretes, openPlc Editor envoie le programme compile avec Runtime via localHost:8843. 
+
+**2 : OpenPlc Runtime V4** 
+Open RunTime est le client Modbus.
+C'est lui qui envoie les requetes reseau.
+Dans ce contexte un peu donc dire que OpenPlc serait le plc virtuelle qui va faire tourne la boucle du cycle de scrutation, que vous aller utiliser pour prendre les entrers comme un bouton , qui va enuite executer la logique que vous aller faire dans l'editor et qui va finalement renvoyer les sorties et controller les sorties,  par exemple un bras mechanique.
+
+**3 : Usine virtuelle**
+factory-web sera votre interface qui simulera une usine 2d en localhost:3000.
+C'est ca qui va etre votre serveur Modbus TCP. Elle ecoute sur le port 5020 et attend les requetes d'openPlc.
+
+
 
 
 ## Lexique
