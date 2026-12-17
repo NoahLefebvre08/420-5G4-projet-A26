@@ -18,9 +18,9 @@ Clonez le dépot git à l'intérieur: https://github.com/JeremiePrevost0/UsinePL
 Ouvrez un terminal dans le répertoire et lancez:
 
 ```powershell
-cd factory-web
-npm install
-npm start
+$ cd factory-web
+$ npm install
+$ npm start
 ```
 (Note: vous aurez besoin de **Node.js** (v18+) installé sur votre machine)
 
@@ -36,10 +36,13 @@ Prérequis : **Docker Desktop** lancé + **OpenPLC Editor v4** installé sur Win
 Sur linux : **Docker** installé + OpenPLC Editor v4 installé. 
 Pour installer OpenPLC Editor sur linux: 
 1. Télécharger le .AppImage sur le site officiel (scroller plus bas et choisir Linux x64 dans other platforms) : https://autonomylogic.com/products/openplc
+
+<img src="etapeInstallationOpenPLCLinux.png" alt="installationOpenPLC linux" width="300" height="200">
+
 2. Rendez-le exécutable et lancez-le :
 ```bash
-chmod +x OpenPLC*Editor*.AppImage
-./OpenPLC*Editor*.AppImage
+$ chmod +x OpenPLC*Editor*.AppImage
+$ ./OpenPLC*Editor*.AppImage
 ```
 
 ---
@@ -48,15 +51,15 @@ chmod +x OpenPLC*Editor*.AppImage
 
 Ouvrez un nouveau terminal a la racine du projet et lancez :
 ```powershell
-cd plc-openplc
-docker compose up -d
+$ cd plc-openplc
+$ docker compose up -d
 ```
 
 Le Runtime écoute sur **`localhost:8443`** (pour recevoir vos programmes depuis OpenPLC Editor v4) et peut joindre le serveur Modbus de l'usine via **`host.docker.internal:5020`**.
 
 Vérifiez que le conteneur tourne : 
 ```powershell
-docker ps
+$ docker ps
 ```
 
 Vous devez voir le conteneur openplc-runtime-v4 actif avec le port 8443 exposé.
@@ -71,6 +74,10 @@ Vous devez voir le conteneur openplc-runtime-v4 actif avec le port 8443 exposé.
 - Selectionnez Structured Text pour le language et mettez 20ms pour l'interval du cycle (T#20ms) puis cliquez sur create project
 - Naviguez dans File -> Import PLCopen XML
 - Selectionnez le fichier Main.xml situé à la racine du dépot git de départ (Ce fichier contient la table des variables que vous utiliserez pour coder)
+
+**```Attention : La variable BTN_START a étée volontairement supprimé de la table des variables. C'est à vous de l'ajouter, la nommer, choisir son type et trouver son addresse pour le champ "location". (Indice : vous pouvez consulter l'onglet "Aide-mémoire adresses I/O" dans l'interface web pour vous aider.) ```**
+
+---
 
 Ensuite, il faut configurer la liaision modbus TCP :
 
@@ -100,7 +107,7 @@ Dans la barre tout a gauche, cliquez sur l'icone de dossier avec une fleche vers
 
 Lorsque la console affiche **"Compilation complete"**, retournez dans votre navigateur sur localhost:3000
 
-Si vous avez correctement fait ces étapes, vous devriez voir OpenPLC Connecté (:5020 · Polling actif) en haut de la page et le nombre de trames devrait augmenter rapidement. La lumiere jaune de la colonne lumineuse devrait aussi être allumée.
+Si vous avez correctement complété ces étapes, vous devriez voir OpenPLC Connecté (:5020 · Polling actif) en haut de la page et le nombre de trames devrait augmenter rapidement. La lumiere jaune de la colonne lumineuse devrait aussi être allumée.
 
 Vous etes maintenant pret a programmer le PLC en Structured Text.
 
