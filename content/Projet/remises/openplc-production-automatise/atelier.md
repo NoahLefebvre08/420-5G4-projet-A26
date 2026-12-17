@@ -96,17 +96,29 @@ Faites un **ctrl + s** puis dirigez-vous vers Device -> Configuration. Remplisse
 
 Cliquez sur connect. On vous demande de vous login: Entrez **admin** dans tous les champs, puis cliquez sur login.
 
-Dans la barre tout a gauche, cliquez sur l'icone de dossier avec une fleche vers le bas, puis faite **Clean build and upload**.
+Dans la barre tout a gauche, cliquez sur l'icone de dossier avec une fleche vers le bas, puis faite **Build and upload**.
 
-Lorsque la console affiche compilation complete, retournez dans votre navigateur sur localhost:3000
+Lorsque la console affiche **"Compilation complete"**, retournez dans votre navigateur sur localhost:3000
 
 Si vous avez correctement fait ces étapes, vous devriez voir OpenPLC Connecté (:5020 · Polling actif) en haut de la page et le nombre de trames devrait augmenter rapidement. La lumiere jaune de la colonne lumineuse devrait aussi être allumée.
 
-Vous etes maintenant pret a programmer le plc en Structured Text.
+Vous etes maintenant pret a programmer le PLC en Structured Text.
+
+--- 
+
+<img src="boutonBuild.png" alt="bouton build" width="50" height="50">
+
+Ce bouton sert à compiler votre code et à le téléverser au PLC. Il faudra refaire un build and upload à chaque modification
+
+<img src="boutonPlay.png" alt="bouton play" width="50" height="50">
+
+Ce bouton sert à démarrer/stopper le cycle de scrutation du PLC.
+
+---
 
 ## 3. Exercices à compléter en Structured Text (les exercices doivent etre suivis dans l'ordre)
 
-Consultez les notes de cours sur Structured Text pour vous aider: [Guide Structured Text](./notes_de_cours.md)
+**Consultez les notes de cours sur Structured Text pour vous aider:** [Guide Structured Text](./notes_de_cours.md)
 
 ### Exercice 1
 
@@ -148,8 +160,6 @@ Pour l'instant, votre tapis transporte toutes les boîtes jusqu'au bac **`SORTIE
 
 Dans cet exercice, vous allez automatiser le poste de tri pour que le vérin pousseur sépare les boites défectueuses des bonnes boites.
 
-On veut 
-
 ### Observer la mécanique du poste de tri
 
 Au centre du tapis se trouvent deux équipements alignés verticalement :
@@ -165,20 +175,25 @@ Au centre du tapis se trouvent deux équipements alignés verticalement :
 
 On pourrait penser à écrire simplement `ACT_PUSHER := SENS_DEFECT;`.
 Essayez de vous l'imaginer :
-Dès que le vérin commence à pousser la boîte hors du laser, `SENS_DEFECT` retombe aussitôt à **FALSE** alors que la boîte n'est poussée qu'à moitié. Le vérin rentrerait trop tôt et laisserait la boîte en travers du tapis.
+Dès que le vérin commence à pousser la boîte hors du laser, `SENS_DEFECT` devient **FALSE** alors que la boîte n'est poussée qu'à moitié. Le vérin rentrerait trop tôt et laisserait la boîte en travers du tapis.
 
 Aussi, si le tapis continue d'avancer à pleine vitesse pendant l'action du vérin, une nouvelle boîte pourrait percuter la tige encore en mouvement et sortir du tapis.
 
-(Noter que dans pour des raisons de limitations de la simulation, le code `ACT_PUSHER := SENS_DEFECT;` marche dans notre usine web. Cependant, nous voulons imiter le codage d'un vrai plc dans une vrai usine, alors il vous faudra trouver une solution plus élaboré pour réussir l'atelier.)
+(À noter que pour des raisons de limitations de la simulation, le code `ACT_PUSHER := SENS_DEFECT;` marche dans notre usine web. Cependant, nous voulons imiter le codage d'un vrai plc dans une vrai usine, alors il vous faudra trouver une solution plus élaboré pour réussir l'atelier.)
 
 <details>
 <summary>Solution :</summary>
 
-### Approche 1 (variable d'état)
+### Approche 1 (simple variable d'état)
 
-C'est l'approche la plus simple et la plus directe. On ajoute une nouvelle variable d'état dans la table des variables (ici EJECTION_EN_COURS) et on l'active quand il y a une boite defectueuse détectée à condition que la ligne soit en marche et que le vérin ne soit pas déja étendu. On réinitialise l'éjection seulement quand le vérin est étendu (fin de l'éjéction) ou que la ligne n'est plus en marche.
+C'est l'approche la plus simple. On ajoute une nouvelle variable d'état dans la table des variables (ici EJECTION_EN_COURS) et on l'active quand il y a une boite defectueuse détectée à condition que la ligne soit en marche et que le vérin ne soit pas déja étendu. On réinitialise l'éjection seulement quand le vérin est étendu (fin de l'éjéction) ou que la ligne n'est plus en marche.
 
 ```iecst
+LIGNE_EN_MARCHE := (LIGNE_EN_MARCHE OR BTN_START) AND (NOT BTN_STOP) AND ESTOP_OK;
+MOTOR_CONV := LIGNE_EN_MARCHE;
+LIGHT_GREEN := LIGNE_EN_MARCHE AND ESTOP_OK;
+LIGHT_YELLOW := NOT LIGNE_EN_MARCHE AND ESTOP_OK;
+
 IF LIGNE_EN_MARCHE OR NOT PUSHER_EXTENDED then
 EJECTION_EN_COURS := SENS_DEFECT AND SENS_INSPECT;
 else
@@ -188,8 +203,31 @@ end_if
 ACT_PUSHER := EJECTION_EN_COURS;
 ```
 
-Cette solution est un exemple. Il y a d'autres façons d'arriver au même résultat.
+### Approche 2 (variable d'état + arrêt du tapis pendant l'éjection)
+
+C'est le même principe que juste avant, sauf qu'on arrête le tapis pendant l'éjection, ce qui assure qu'une deuxième boite collée à une boite défectueuse n'entrera pas en contact avec le vérin en pleine action de tri.
+
+```iecst
+LIGNE_EN_MARCHE := (LIGNE_EN_MARCHE OR BTN_START) AND (NOT BTN_STOP) AND ESTOP_OK;
+MOTOR_CONV := LIGNE_EN_MARCHE AND NOT EJECTION_EN_COURS AND NOT PUSHER_EXTENDED;
+LIGHT_GREEN := LIGNE_EN_MARCHE AND ESTOP_OK;
+LIGHT_YELLOW := NOT LIGNE_EN_MARCHE AND ESTOP_OK;
+
+IF LIGNE_EN_MARCHE OR NOT PUSHER_EXTENDED then
+EJECTION_EN_COURS := SENS_DEFECT AND SENS_INSPECT;
+else
+EJECTION_EN_COURS := FALSE;
+end_if
+
+ACT_PUSHER := EJECTION_EN_COURS;
+```
+
+Ces solutions sont des exemples. Il y a d'autres façons d'arriver au même résultat.
 </details>
+
+### Exercice 3
+
+
 
 
 
