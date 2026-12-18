@@ -214,12 +214,3 @@ Dans ces sources, il y a notament le site web : https://wegfrance.news/plc-ou-au
 - https://wegfrance.news/plc-ou-automates-programmables-industriels-comprendre-leur-role-et-leur-fonctionnement/
 - https://www.onlogic.com/fr/blog/qu-est-ce-qu-un-plc-comment-ca-marche/
 
-
-
-### Autres sources 
-
-- 
-- 
-- 
-- 
-
