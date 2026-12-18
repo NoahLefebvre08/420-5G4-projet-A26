@@ -169,30 +169,113 @@ CASE nMode OF
 END_CASE;
 ```
 
-## Boucles (FOR, WHILE, REPEAT)
+## 5. Les boucles (FOR, WHILE, REPEAT)
 
 ### Boucle FOR
 Comme ce que vous connaissez déja.
 
 Faire la somme de 10 mesures dans un tableau :
 ```iecst
-rSomme := 0.0;
+Somme := 0.0;
 FOR i := 1 TO 10 DO
-    rSomme := rSomme + arMesures[i];
+    Somme := Somme + Mesures[i];
 END_FOR;
 ```
 
-## l'Auto-Maintien
+(Les boucles WHILE et REPEAT sont très peu utilisés en Structured Text et vous n'en aurez pas besoin pour faire l'atelier)
+
+## 6. l'Auto-Maintien
 
 Imaginez une valve pour remplir une bouteille commandée par deux boutons poussoirs `BtnMarche` et `BtnArret` :
 - Quand l'opérateur clique sur `BtnMarche`, le signal vaut `TRUE` pendant une fraction de seconde, puis redevient `FALSE` dès qu'il lâche le bouton.
-- Si vous écriviez `Valve := BpMarche;`, la valve se refermerait dès que l'opérateur lache le bouton.
+- Si vous écrivez `Valve := BtnMarche;`, la valve se refermerait dès que l'opérateur lache le bouton.
 
 Pour régler ce problème, on va vouloir creer une variable interne qui s'auto-maintient. (ex. `MemoireValve : BOOL`)
 
 ```iecst
-MemoireValve := (BpMarche OR MemoireValve) AND (NOT BtnArret) AND SecuriteOk;
+MemoireValve := (BtnMarche OR MemoireValve) AND (NOT BtnArret) AND SecuriteOk;
 ```
+
+Ce qu'il se passe : 
+1. Au tout début, MemoireValve vaut FALSE
+2. L'opérateur appuie sur le bouton marche. Lors du cycle suivant, BtnMarche vaut TRUE. Si le bouton d'arret n'est pas touché et que l'arret d'urgence est armé, MemoireValve devient aussi TRUE.
+3. Même si dans les prochains cycles, on relache le BtnMarche et qu'il redevient FALSE, MemoireValve reste TRUE puisque la condition précise (BtnMarche OR MemoireValve). La variable s'auto-maintient.
+
+## 7. Blocs standards : Temporisateurs, Compteurs et Fronts
+
+### Le bloc TON (Timer On-Delay)
+
+Pour mesurer une durée dans un PLC (par exemple : "la porte de garage met plus de 4 secondes à se fermer, donc elle est coincée"), on déclare dans la table des variables un bloc fonctionnel de type **`TON`** , par exemple `TimerPorte` de type `TON`.
+
+À chaque cycle, on appelle ce timer en lui passant :
+- `IN` : la condition booléenne à surveiller (tant que `IN` reste à `TRUE`, le timer avance ; dès que `IN` repasse à `FALSE`, le chronomètre revient à `0`).
+- `PT` (Preset Time) : la durée cible au format `T#3s` (3 secondes) ou `T#500ms` (500 millisecondes).
+
+Pour lire sa sortie : 
+- TimerPorte.Q devient `TRUE` seulement lorsque la condition `IN` est resté TRUE pendant toute la durée du `PT`.
+
+Exemple d'utilisation :
+```iecst
+TimerBlocagePorte(
+    IN := MoteurPorteActif AND (NOT CapteurPorteFermee),
+    PT := T#4s
+);
+
+IF TimerBlocagePorte.Q THEN
+    DefautPorteCoincee := TRUE;
+END_IF;
+```
+
+### Front montant `R_TRIG`
+
+Ce bloc est utile si vous avez besoin d'exécuter du code une seule fois dans un seul cycle lorsqu'une condition devient TRUE.
+
+Par exemple vous voulez compter le nombre de voitures qui entre dans un stationnement. Imaginez que vous avez un capteur laser s'active quand une voiture passe devant. Même si la voiture passe en 1 seconde, le capteur reste à TRUE pendant 50 cycles de 20ms.
+
+On ne peut donc pas écrire `NbVoitures := NbVoitures + 1;` dans un `IF CapteurVoiture THEN` car 1 voiture compterait pour 50.
+
+La solution avec R_TRIG : 
+
+```iecst
+(* FrontVoiture.Q vaut TRUE que pendant UN cycle de 20 ms à l'arrivée de la voiture*)
+FrontVoiture(CLK := CapteurVoiture);
+
+IF FrontVoiture.Q THEN
+    NbVoitures := NbVoitures + 1;
+END_IF;
+```
+
+### Compteur standard `CTU`
+
+Ce bloc utilise le même principe de front montant que le R_TRIG, sauf qu'il sert aussi à compter.
+
+Voici comment il s'utilise :
+
+```iecst
+CompteurParking(
+    CU := CapteurVoiture,      (* Incrémente de +1 uniquement sur front montant 0 -> 1 *)
+    R  := BoutonRemiseAZero,   (* Remet le compteur à 0 quand R = TRUE *)
+    PV := 300                 (* Lorsque ce seuil est atteint par le compteur, CompteurParking.Q devient TRUE *)
+);
+
+(* On copie la valeur courante CV (Current Value) vers notre sortie d'affichage *)
+AffichageParking := CompteurParking.CV;
+```
+
+## Note finale
+
+Vous avez maintenant toute les cartes en main pour programmer le plc et diriger l'usine virtuelle de l'atelier. Ces notions constituent la base de Structured Text. Il y a encore d'autres notions plus avancés à connaître pour vraiement maitriser la programmation des plcs. Notamment : 
+- Les POU (Program Organization Units)
+- Types de données personnalisés (DUT)
+- L'orienté objet (oui, les versions modernes de ST supportent l'orienté objet)
+
+Si le sujet vous intéresse, nous vous invitons à poursuivre votre apprentissage en faisant votre propres recherches.
+
+[Lien vers l'atelier](atelier.md) 
+
+[Lien vers les ressources (lexique, sources)](notes_de_cours.md#Lexique) 
+
+
 
 
 
