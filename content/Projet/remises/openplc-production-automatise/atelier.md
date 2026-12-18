@@ -5,7 +5,7 @@ weight = 2
 
 ### Aperçu du résultat final attendu :
 
-![demo usine](../ExempleUsineGif.gif)
+![demo usine](../images/ExempleUsineGif.gif)
 
 ## 1. Mise en place de l'usine virtuelle
 
@@ -39,7 +39,7 @@ Sur Linux : **Docker** installé + OpenPLC Editor v4 installé.
 Pour installer OpenPLC Editor sur Linux :
 1. Téléchargez le `.AppImage` sur le site officiel (faites défiler vers le bas et choisissez Linux x64 dans « Other platforms ») : https://autonomylogic.com/products/openplc
 
-<img src="../etapeInstallationOpenPLCLinux.png" alt="installationOpenPLC linux" width="300" height="200">
+<img src="../images/etapeInstallationOpenPLCLinux.png" alt="installationOpenPLC linux" width="300" height="200">
 
 2. Rendez-le exécutable et lancez-le :
 ```bash
@@ -115,11 +115,11 @@ Vous êtes maintenant prêt à programmer le PLC en Structured Text.
 
 ---
 
-<img src="../boutonBuild.png" alt="bouton build" width="50" height="50">
+<img src="../images/boutonBuild.png" alt="bouton build" width="50" height="50">
 
 Ce bouton sert à compiler votre code et à le téléverser au PLC. Il faudra refaire un *Build and upload* à chaque modification.
 
-<img src="../boutonPlay.png" alt="bouton play" width="50" height="50">
+<img src="../images/boutonPlay.png" alt="bouton play" width="50" height="50">
 
 Ce bouton sert à démarrer/stopper le cycle de scrutation du PLC.
 

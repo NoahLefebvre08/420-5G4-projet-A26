@@ -20,15 +20,15 @@ weight = 2
 
 
 
-<img src="../SchemaPlc1.png" alt="Du contrôle simple à l'automatisation complexe avec un PLC" style="max-width: 100%; height: auto; border-radius: 8px;">
+<img src="../images/SchemaPlc1.png" alt="Du contrôle simple à l'automatisation complexe avec un PLC" style="max-width: 100%; height: auto; border-radius: 8px;">
 
-<img src="../plc1.jpg" alt="Un Plc" style="max-width: 100%; height: auto; border-radius: 8px;">
+<img src="../images/plc1.jpg" alt="Un Plc" style="max-width: 100%; height: auto; border-radius: 8px;">
 
 
 
 ### Cycle de scrutation
 
-<img src="../cycleDeScrutation.png" alt="Cycle de Scrutation" style="max-width: 100%; height: auto; border-radius: 8px;">
+<img src="../images/cycleDeScrutation.png" alt="Cycle de Scrutation" style="max-width: 100%; height: auto; border-radius: 8px;">
 
 
 
@@ -59,7 +59,7 @@ LIGHT_YELLOW := NOT LIGNE_EN_MARCHE AND ESTOP_OK;
 
 ### Open Plc (Text editor + RunTime)
 
-<img src="../openPlc.png" alt="Du contrôle simple à l'automatisation complexe avec un PLC" style="max-width: 100%; height: auto; border-radius: 8px;">
+<img src="../images/openPlc.png" alt="Du contrôle simple à l'automatisation complexe avec un PLC" style="max-width: 100%; height: auto; border-radius: 8px;">
 
 ### Démonstration atelier
 

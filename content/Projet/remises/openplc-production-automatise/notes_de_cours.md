@@ -3,109 +3,7 @@ title = "Notes de cours"
 weight = 2
 +++
 
-
-{{% expand title = "Plan de structure des notes de cours"%}}
-
-<summary>📋 Plan détaillé des notes de cours : PLC, OpenPLC et usine virtuelle (3 000 à 3 950 mots)</summary>
-
-# Des panneaux de relais à l'usine virtuelle : comprendre les PLC et OpenPLC
-
-**Public cible :** Étudiants de 5e session en informatique  
-**Objectif :** Comprendre l'évolution vers les PLC et OpenPLC afin d'être prêt à programmer un automate virtuel (Docker) pilotant une usine simulée (Python / Web) via Modbus TCP.
-
-## Introduction : IT vs OT et objectif du cours (200 à 300 mots)
-- Différence entre l'informatique classique (IT) et les technologies opérationnelles (OT) qui pilotent des machines physiques.
-- Annonce du fil conducteur narratif et lien direct avec l'atelier pratique (programmer un PLC virtuel en boucle fermée avec une usine web).
-
-*Transition : Pour comprendre pourquoi les PLC existent, revenons au fonctionnement des usines avant leur apparition.*
-
-## 1. Avant les PLC : le problème à résoudre (450 à 600 mots)
-
-### 1.1 La logique câblée par panneaux de relais
-- Fonctionnement des armoires de relais électromécaniques, contacteurs et minuteries câblés physiquement.
-- Limites majeures : usure mécanique, pannes difficiles à diagnostiquer et recâblage manuel coûteux à chaque changement de production (ex. changements de modèles automobiles chez General Motors).
-
-### 1.2 Pourquoi les ordinateurs classiques ne suffisaient pas
-- Fragilité face à l'environnement industriel (poussière, vibrations, chaleur, interférences électromagnétiques).
-- Absence de fonctionnement temps réel déterministe 24/7 et complexité de programmation pour les techniciens d'usine.
-- Le besoin exprimé par l'industrie en 1968 (cahier des charges GM Hydra-Matic) : un contrôleur robuste, modulaire et reprogrammable.
-
-*Transition : C'est pour combler cet écart entre relais rigides et ordinateurs fragiles que les PLC ont vu le jour.*
-
-## 2. L'apparition des PLC : une première solution (750 à 950 mots)
-
-### 2.1 Définition, origine et architecture matérielle
-- Apparition en 1968–1969 (Modicon 084 de Bedford Associates / Dick Morley, puis Allen-Bradley).
-- Composantes clés : alimentation, CPU, modules d'entrées/sorties (E/S) numériques et analogiques isolés, boîtier durci.
-
-### 2.2 Le cycle de scrutation (*scan cycle*)
-- Boucle déterministe en 4 étapes : lecture des entrées → exécution de la logique → écriture des sorties → diagnostics/communications.
-- **Concepts clés pour l'atelier :** mémoire image des E/S, temps de cycle (quelques millisecondes) et *watchdog timer*.
-
-### 2.3 Programmation selon la norme IEC 61131-3
-- Survol de la norme (édition 4.0 publiée en mai 2025, qui retire l'ancien langage IL).
-- Focus sur les deux langages utilisés dans l'atelier : **Ladder Diagram (LD)** (logique visuelle héritée des schémas électriques) et **Structured Text (ST)** (syntaxe textuelle proche de Pascal/C, idéale pour des informaticiens).
-- **Exemple concret :** Allumer un moteur de convoyeur ou activer un vérin selon l'état d'un capteur et d'un bouton d'arrêt d'urgence, comparé en LD et en ST.
-
-### 2.4 Communication industrielle et Modbus TCP
-- Rôle des protocoles industriels pour relier un PLC à des capteurs, écrans HMI ou superviseurs SCADA.
-- **Focus atelier sur Modbus TCP (port 502) :** architecture client/serveur, notion de *Coils* (bits E/S numériques) et de *Registers* (valeurs numériques/analogiques comme une température).
-
-*Transition : Bien que les PLC commerciaux soient devenus la norme industrielle, leur modèle économique et logiciel crée de nouveaux obstacles.*
-
-## 3. Les nouvelles limites des PLC traditionnels (400 à 550 mots)
-
-### 3.1 Coûts matériels et verrouillage logiciel (*vendor lock-in*)
-- Distinction entre les coûts légitimes liés au matériel certifié/durci et les contraintes propres aux fabricants (IDE propriétaires payants comme TIA Portal ou Studio 5000, licences par poste, portabilité limitée malgré IEC 61131-3).
-- Nuance importante : certains fabricants proposent des IDE gratuits d'entrée de gamme ou des plateformes comme CODESYS, mais l'écosystème global reste fermé.
-
-### 3.2 L'effet « boîte noire » et les freins pour l'apprentissage
-- Difficulté d'accès pour les étudiants, les PME et les chercheurs (notamment en cybersécurité OT) qui ne peuvent ni acheter le matériel ni inspecter le fonctionnement interne du *runtime*.
-
-*Transition : Ces barrières amènent une question clé : existe-t-il un PLC conforme aux standards industriels, mais libre, transparent et exécutable sur un simple ordinateur ?*
-
-## 4. OpenPLC et l'architecture de notre usine virtuelle (900 à 1 150 mots)
-
-### 4.1 Présentation d'OpenPLC
-- Origine académique (créé par Thiago Alves, thèse de doctorat en 2018 à l'Université de l'Alabama à Huntsville ; maintenu par Autonomy Logic).
-- Objectifs : ouvrir la « boîte noire » des PLC pour l'enseignement, la recherche et le prototypage en respectant IEC 61131-3.
-
-### 4.2 Les composantes d'OpenPLC utilisées en atelier
-- **OpenPLC Editor :** IDE open source (Windows, macOS, Linux) pour écrire le code en ST ou Ladder, déclarer les variables/adresses IEC (`%IX`, `%QX`, `%IW`, `%QW`) et exporter le fichier `.st`.
-- **OpenPLC Runtime (en conteneur Docker) :** moteur d'exécution qui compile et exécute le programme en boucle (*scan cycle*) et expose ses E/S sur le réseau via **Modbus TCP (port 502)**.
-
-### 4.3 Comment OpenPLC s'intègre à l'usine virtuelle de l'atelier
-- Présentation de l'architecture complète lancée avec `docker compose up` :
-  1. **OpenPLC Editor** (sur le poste étudiant) → produit la logique automate (`.st`).
-  2. **Conteneur OpenPLC Runtime** → exécute le *scan cycle* et agit comme serveur Modbus TCP (port 502).
-  3. **Conteneur Usine virtuelle (Python + `pymodbus` + Web)** → boucle physique toutes les 20 ms qui simule le convoyeur, les capteurs, les vérins et la température, lit/écrit les registres Modbus d'OpenPLC, et diffuse l'état en temps réel par WebSocket vers une interface HTML5 Canvas/JS (`localhost:8000`) permettant d'injecter des pannes en direct.
-- **Illustration suggérée :** Schéma d'architecture montrant les 2 conteneurs Docker, les échanges Modbus TCP (port 502) et WebSocket (port 8000), ainsi que le mappage entre une variable IEC (`%IX0.0`, `%QX0.0`) et un élément visuel de l'usine.
-
-### 4.4 Avantages et limites d'OpenPLC face aux PLC commerciaux
-- **Avantages :** 100 % gratuit/open source (édition communautaire), portabilité (Docker, Linux, Raspberry Pi, Arduino), parfait pour apprendre et tester sans matériel coûteux.
-- **Limites :** pas de certification industrielle de sécurité (SIL) hors boîte, robustesse dépendante du matériel hôte, temps réel logiciel (OS Linux) moins strict qu'un matériel industriel dédié, support communautaire.
-
-*Transition : Cette mise en perspective permet de savoir précisément quand choisir un automate commercial ou une approche ouverte.*
-
-## 5. Conclusion et perspectives (300 à 400 mots)
-- Synthèse de l'évolution : relais câblés → PLC → limites propriétaires → OpenPLC et automatisation virtualisée.
-- Tableau rapide des cas d'usage pertinents : PLC commerciaux (usines critiques, sécurité certifiée, longévité) vs OpenPLC (apprentissage, recherche OT, prototypage, simulation en laboratoire).
-- Ouverture sur la convergence IT/OT, les automates virtualisés (vPLC) et la cybersécurité industrielle.
-
-## Sources principales à consulter
-- [OpenPLC Editor — Présentation officielle (Autonomy Logic)](https://autonomylogic.com/products/openplc)
-- [OpenPLC Runtime — Architecture et Docker (Autonomy Logic)](https://autonomylogic.com/products/runtime)
-- [Documentation OpenPLC — Protocoles de communication](https://edge.autonomylogic.com/docs/openplc-editor/communication)
-- [Thèse de doctorat de Thiago Alves (2018) — OpenPLC](https://louis.uah.edu/uah-dissertations/377/)
-- [Norme officielle IEC 61131-3:2025](https://webstore.iec.ch/en/publication/68533) et [PLCopen](https://www.plcopen.org/standards/logic/iec-61131-3/)
-- [NIST SP 800-82 Rev. 3 — Guide to OT Security](https://csrc.nist.gov/pubs/sp/800/82/r3/final)
-
-
-{{% /expand %}}
-
-
-
-### Les PLC (Programmable Logic Controller) ou API (automate programmable industriel)
+## Les PLC (Programmable Logic Controller) ou API (automate programmable industriel)
 
 Tout d'abord, il est important de comprendre ce qu'est un PLC.
 
@@ -113,11 +11,11 @@ Un PLC (Programmable Logic Controller) est un petit ordinateur qui est capable d
 
 Que ce soit dans une application commerciale ou industrielle, les PLC sont autant utilisés pour contrôler des systèmes avec de petites interventions manuelles qui prennent de simples commandes comme marche/arrêt, qu'avec des systèmes bien plus complexes qui prennent en compte des calculs, des séquences spécifiques et une logique particulière.
 
-<img src="../fonctionnement_plc.jpg" alt="Du contrôle simple à l'automatisation complexe avec un PLC" style="max-width: 100%; height: auto; border-radius: 8px;">
+<img src="../images/fonctionnement_plc.jpg" alt="Du contrôle simple à l'automatisation complexe avec un PLC" style="max-width: 100%; height: auto; border-radius: 8px;">
 
-### Contexte historique des Programmable Logic Controller.
+## Contexte historique des Programmable Logic Controllers
 
-## Pourquoi et comment les PLC sont-ils apparus ?
+### Pourquoi et comment les PLC sont-ils apparus ?
 
 **Durant le début des années 1950-1960 :**
 
@@ -159,7 +57,7 @@ Effectivement, durant les années 1990-2000, les PLC ont pris un contrôle presq
 
 L'utilisation de ceux-ci était essentielle tellement la technologie disponible était un avantage pour la production.
 
-Cependant, l'émergence de toutes ces technologies a laissé aux nombreuses compagnies qui produisaient ces systèmes la liberté de choisir quelques normes de production, le contrôle sur les spécifications, les extensions et l'ergonomie voulues de leurs modèles. Ce concept communément appelé le vendor lock-in ou verrouillage propriétaire a fait en sorte que lorsqu'une usine utilisait un système PLC d'une compagnie, il était extrêmement difficile de faire un changement, car il fallait exclusivement passer par cette compagnie pour avoir des solutions précises à leurs systèmes.
+Cependant, l'émergence de toutes ces technologies a laissé aux nombreuses compagnies qui produisaient ces systèmes la liberté de choisir quelques normes de production, le contrôle sur les spécifications, les extensions et l'ergonomie voulues de leurs modèles. Ce concept communément appelé le *vendor lock-in* ou verrouillage propriétaire a fait en sorte que lorsqu'une usine utilisait un système PLC d'une compagnie, il était extrêmement difficile de faire un changement, car il fallait exclusivement passer par cette compagnie pour avoir des solutions précises à leurs systèmes.
 
 De plus, le coût du matériel ainsi que celui des logiciels qui venaient sous forme de licences étaient considérables, non seulement pour les compagnies qui voulaient investir dans ces systèmes, mais aussi pour les écoles d'ingénierie qui devaient investir dans ces licences de logiciels pour pouvoir donner des cours.
 
@@ -167,112 +65,96 @@ Finalement, le fait que les systèmes et logiciels de l'époque étaient des sys
 
 <span id="presentation-openplc"></span>Toutes ces contraintes ont mené à l'apparition de systèmes open source pour venir concurrencer les producteurs de l'époque et c'est aussi le cas avec Thiago Alves qui, pour un projet de fin d'études en ingénierie électrique, décida de créer OpenPLC, une plateforme open source d'automatisation industrielle qui a aidé et qui est vite devenue la plateforme open source la plus utilisée dans le monde de l'automatisation grâce à son respect des normes de l'industrie, son accessibilité hors pair et sa compatibilité avec la plupart des grands langages de contrôle automatisé.
 
+## Comment est-ce qu'OpenPLC est utilisé concrètement dans le monde de l'automatisation ?
 
+## Les bases :
 
+Dans cette partie, nous allons parler de plusieurs concepts théoriques qui vont être essentiels pour la bonne réalisation de l'atelier que vous allez devoir faire.
 
-## Comment est ce que openPlc est utilise concretement dans le monde de l'automatisation ?
+### Cycles de scrutation
 
+Le cycle de scrutation est un concept fondamental du fonctionnement des PLC.
 
+En effet, les PLC ne surveillent pas leurs entrées sans arrêt : c'est à la place un cycle durant généralement entre 5 et 15 ms et qui comporte 3 étapes distinctes.
 
-## Les bases : 
+#### 1. Lire chaque entrée en mémoire :
 
-Dans cette partie nous aller parler de plusieurs concept theorique qui v'ont etre esentiel pour la bonne realiser de latelier qui vous aller devoir faire.
+- Au début du cycle, le processeur lit l'état électrique de toutes les entrées câblées sur les modules d'E/S.
 
+{{% expand title = "Exemple d'entrées câblées : "%}}
 
-### Cycles de scrutation.
+Les entrées sont triées en 2 catégories.
 
-Le cycles de scutation est on concept fondamental du fonctionnement des plc.
+Les TOR (Tout ou rien) :
+Ici, les états possibles pour les entrées sont 0 ou 1, parce que le bouton peut seulement être relâché / circuit ouvert (0) ou appuyé / circuit fermé (1).
 
-En effet, les plc ne surveille pas ses entrer sans arret, c'est a la place un cycle durant generalement entre 5 a 15 ms et qui comporte 3 etapes discteint.
+- Boutons-poussoirs
+- Interrupteur de fin de course
+- Capteur de proximité
 
-#### 1. lire chaque entre en memoire : 
+Les capteurs analogiques :
 
-- Au debut du cycle , le processeur lit l'etat electrique de toutes les entrer cables sur les modules d'E/S.
+Contrairement aux TOR, les capteurs analogiques peuvent avoir une plage de valeurs continues (ou variées), avec des valeurs comme la pression ou la chaleur.
 
-{{% expand title = "exemple d'entrer cables : "%}}  
-
-Les entrer sont trier entre 2 categories.
-
-Les TOR ( Tout ou rien ) : 
-Ici les etat possile pour les entrers c'est 0 ou 1 parce que le bouton peut selement etre ouvert ou pas.
-
-- boutons poussoirs
-- Interupteur de fin de course
-- capteur de proximite
-
-
-
-Les capteur analogique : 
-
-Contrairement au TOR , les capteur analogique peuvent avoir des etas bien plus charge avec des des valeurs comme la pression, la chaleur.
-
-
-- capteur chaleur
-- capteur lumiere
-- capteur de son
-- capteur de pression
-z
+- Capteur de chaleur
+- Capteur de lumière
+- Capteur de son
+- Capteur de pression
 
 {{% /expand %}}
 
-- Ensuite ces etas sont convertie en donnees et sont enregistrer dans dans la ram du plc , plus precisement dans la partie nommee la [table image des entres](#def-table-entrees).
-Cette pratique est essentille pour que tout au long du cycle le table ne change pas, toutes les [barreaux](#def-barreaux) voit la table de capteur du debut a la fin.
+- Ensuite, ces états sont convertis en données et sont enregistrés dans la RAM du PLC, plus précisément dans la partie nommée la [table image des entrées](#def-table-entrees).
+Cette pratique est essentielle pour que, tout au long du cycle, la table ne change pas : tous les [barreaux](#def-barreaux) (en Ladder) ou les lignes d'instructions (en Structured Text) voient la table de capteurs du début à la fin.
 
-- Cela empeche le haut du programme de voir un etat d'entrer a 0 et le bas de ce programme de voir cet meme entre a 1.
+- Cela empêche le haut du programme de voir un état d'entrée à 0 et le bas de ce programme de voir cette même entrée à 1.
 
+#### 2. Test logique des entrées et écriture des sorties.
 
+Après avoir récupéré tous les états des entrées et les avoir stockés en mémoire, le programme effectue la deuxième partie du cycle, qui est séparée en 2 étapes.
 
-#### 2. Test logique des entrers et ecriture des sortie.
-   
-   Apres avoir recuperer tout les etat des entrer et les avoir stocker en memoire, le programme effectue la deuximeme partie du cycle qui est separer en 2 etapes.
+##### 2-A. Test logique :
 
-###### 2-A.  Test Logique : 
+C'est durant cette étape que le CPU exécute le programme écrit dans l'éditeur de texte.
+Pour ce faire, il lit les barreaux de manière séquentielle, donc de haut en bas et de gauche à droite.
+Le processeur fait donc des tests logiques selon les conditions qui ont été prédéterminées par le code écrit.
+Ces tests logiques servent à évaluer si les états des entrées en mémoire remplissent les conditions, par exemple :
 
-  C'est durant cette etape que le CPU execute le programme ecrit par d'editor de texte.
-  Pour se faire , il lit les barreaux de maniere sequentielle donc de haut en bas et de droite a gauche.
-  Le processeur fait donc des tests logiques selon les conditions qui on ete predeterminer par le code ecrit.
-  Ces tests logiques serve a evaluer si les etats des entrers en memoire remplit les conditions par exemple :
+**Condition** : Si le bouton est appuyé (circuit fermé).
 
-  **Condition** : Si l'interupeut est ouvert.
+Le processeur va aller regarder dans la table des entrées pour voir l'état enregistré de l'interrupteur.
+Grâce au programme de l'utilisateur, il va passer cet état dans la logique : donc, si l'état est **vrai / circuit fermé (1)**, alors il répond vrai à la condition.
+De même, si le processeur regarde dans la table et voit que l'état enregistré de l'interrupteur est **faux / circuit ouvert (0)**, alors il passe cet état dans la logique, qui répond faux à la condition.
 
-  La processeur  va aller regarder dans la table des entrers pour voir letat de l'interupteur enregistrer.
-  Grace au programme de l'utilisateur, va passer cette etat dans la logique donc si **vrai/ouvert (1)** alors repond vrai a la conditions.
-  De meme, si le processeur regarde dans la table et voit que que letat enregistrer de l'interupteur est **faux/ferme (0)** alors il passe cet etat dans la logique qui repond faux a la conditions.
+##### 2-B. Écriture des sorties par le programme utilisateur
 
+Après avoir passé tous les barreaux et avoir fait les tests logiques, le programme utilisateur enregistre chacun des résultats dans une autre zone de la mémoire RAM appelée la [**Table des sorties**](#def-table-sorties).
 
+Il est important de savoir qu'à ce moment-là, aucune sortie physique n'est activée.
+Par contre, cette étape entraîne 3 comportements particuliers :
 
-###### 2-B. Ecriture des sortie par le programme utilisateur
+- Anti-scintillement : si un même bit de sortie change plusieurs fois d'état dans la table image des sorties pendant le calcul du programme, la sortie physique ne clignote pas ; elle recevra seulement l'état final de la scrutation.
 
-Apres avoir tout passer les barreaux et avoir fait les tests logique, le programme utilisateur enregistre chacun des resultats dans une autre zone de la memoire RAM appeler la [**Table des sorties**](#def-table-sorties).
+- Cas de double bobine : si un utilisateur programme la même sortie sur deux barreaux différents, le seul barreau utilisé sera le dernier dans la file des barreaux.
 
-C'est important de savoir que a ce moment la aucune sortie physique est activee.
-par contre cet etape entraine 3 comportant particulier.
-
-- Anti-scintillement : si un meme bit de sortie change plusieurs fois d'etat dans la table d'image des sorties pendant le calcul du programme, la sortie physique ne clignote pas , elle recevera selement l'etat final de scrutation.
-
-- Cas de double bobine : Si un utilisateur programme la meme sortie sur deux barreaux different, le seul barreaux utiliser serait le dernier dans la file des barreaux.
-
-
-- Variabilite du temps d'execution : Un autre concept assez important a prendre en compte est que les cycles ne prennent pas un temps fixe ou constant. Effectivement losque le processeur execute et test la logique implemeter par l'utilisateur via le programme, une condition fausse s'execute plus rapidement qu'une condition vrai. 
+- Variabilité du temps d'exécution : un autre concept assez important à prendre en compte est que les cycles ne prennent pas un temps fixe ou constant. Effectivement, lorsque le processeur exécute et teste la logique implémentée par l'utilisateur via le programme, une condition fausse s'exécute plus rapidement qu'une condition vraie.
 
 Voici un exemple qui illustre ce concept :
 
-Si une condition est fausse --> If (lumiere is ouverte &&  temperature < 20 degres  )
- 
-Ici , puisque les deux conditions doit etre vrai pour continuer, des que on verifie la premiere conditions et quon confirme quelle est fausse on passe au prochain test.
-Autrement, si la premiere condition etais vrai , alors on doit aussi verifier la deuxieme condition se qui va naturellment prendre plus de temps.
+Si une condition est fausse --> `IF LumiereAllumee AND Temperature < 20 THEN`
 
-#### 3. Ecrire chaque sortie
+Ici, puisque les deux conditions doivent être vraies pour continuer, dès qu'on vérifie la première condition et qu'on confirme qu'elle est fausse, on passe au prochain test.
+Autrement, si la première condition était vraie, alors on devrait aussi vérifier la deuxième condition, ce qui va naturellement prendre plus de temps.
 
-Lorsque le dernier barreaux et resulo et que son resultat est enregistrer, la troisieme etape commence.
-Cette derniere etape , encore realiser par le CPU consiste a copier en une seul phase le contenue de la table d'images des sorties vers les modules de sortie pysique.
+#### 3. Écrire chaque sortie
 
+Lorsque le dernier barreau est résolu et que son résultat est enregistré, la troisième étape commence.
+Cette dernière étape, encore réalisée par le CPU, consiste à copier en une seule phase le contenu de la table image des sorties vers les modules de sortie physiques.
 
-{{% expand title = "exemple de sortie physique : "%}}  
+{{% expand title = "Exemple de sorties physiques : "%}}
 
-Comme les entres, les sortie sont aussi trier dans les meme 2 categories deja expliquer dans la premiere partie du cycle de scrutation [↑](#1-lire-chaque-entre-en-memoire-).
+Comme les entrées, les sorties sont aussi triées dans les mêmes 2 catégories déjà expliquées dans la première partie du cycle de scrutation [↑](#1-lire-chaque-entrée-en-mémoire-).
 
-Les TOR ( Tout ou rien ) : 
+Les TOR (Tout ou rien) :
 
 • Électrovanne (solénoïde) : ouvre ou ferme l’arrivée d’air comprimé ou de liquide.
 • Voyant lumineux / colonne de signalisation : indique qu’une machine est en marche, en défaut ou prête.
@@ -280,60 +162,54 @@ Les TOR ( Tout ou rien ) :
 • Sirène / alarme sonore : avertit d’un arrêt d’urgence ou d’un dépassement de seuil.
 • Vérin / actionneur simple : pousse ou rétracte une pièce sur un convoyeur.
 
+Les sorties analogiques :
 
-Les capteur analogique : 
-
-
-Exemples de sorties analogiques (signal continu, ex. 0–10 V ou 4–20 mA)
+Exemples de sorties analogiques (signal continu, ex. 0–10 V ou 4–20 mA) :
 
 • Variateur de fréquence (VFD) : ajuste la vitesse d’un moteur selon une consigne.
 • Vanne proportionnelle : règle le débit d’un fluide à 25 %, 50 % ou 80 %.
-• Indicateur / afficheur de procédé : affiche un niveau, une pression ou une température sur un cadran
+• Indicateur / afficheur de procédé : affiche un niveau, une pression ou une température sur un cadran.
 
 {{% /expand %}}
 
-**Temps de reponse reel** 
+**Temps de réponse réel**
 
-Si un operateur appuie sur un bouton de demarrage pendant que le CPU est deja au milieu de l'etape deux [↑](#2-test-logique-des-entrers-et-ecriture-des-sortie). L'entrer n'est pas lue pendant ce cycle, la sortie reste a son encien etat jusqua l'etape 3. L'appui est selement capte lors du prochain cycle , plus precisement durant la 1e , ensuite calculer lors de la 2e etape et finalement applique a la 3e etape.
+Si un opérateur appuie sur un bouton de démarrage pendant que le CPU est déjà au milieu de l'étape deux [↑](#2-test-logique-des-entrées-et-écriture-des-sorties), l'entrée n'est pas lue pendant ce cycle et la sortie reste à son ancien état jusqu'à l'étape 3. L'appui est seulement capté lors du prochain cycle, plus précisément durant la 1re étape, ensuite calculé lors de la 2e étape et finalement appliqué à la 3e étape.
 
-#### 4e phase.
+#### 4e phase
 
-Meme si le cycle de base de scrutation compte 3 etape , il y a techniquement une 4e etape ou a chaque boucle gere les communication et fait ses diagnostics internes.Cette appeler est communement appeler la maintenance systeme.
+Même si le cycle de base de scrutation compte 3 étapes, il y a techniquement une 4e étape où, à chaque boucle, le processeur gère les communications et fait ses diagnostics internes. Cette étape est communément appelée la maintenance système.
 
 #### Le chien de garde :
-Pour conclure cette partie technique sur le cycle de scrutation et le fonctionnement des plcs, il est important de vous parler du concept de chien de garde.
 
-c'est un temporisateur matériel/système surveille la durée maximale de chaque cycle. Si un programme reste bloqué (par exemple dans une boucle infinie) et dépasse le temps limite configuré, le watchdog déclenche une erreur système ou une routine de défaut afin d'arrêter l'automate en sécurité
+Pour conclure cette partie technique sur le cycle de scrutation et le fonctionnement des PLC, il est important de vous parler du concept de chien de garde.
 
+C'est un temporisateur matériel/système qui surveille la durée maximale de chaque cycle. Si un programme reste bloqué (par exemple dans une boucle infinie) et dépasse le temps limite configuré, le *watchdog* déclenche une erreur système ou une routine de défaut afin d'arrêter l'automate en sécurité.
 
 ### Modbus
 
+#### Qu'est-ce que c'est, Modbus :
 
+Pour ne pas entrer dans trop de détails et dans le but de pouvoir vous expliquer l'essentiel, on va vous expliquer ce qu'est Modbus assez simplement.
 
-#### Qu'est ce que c'est Modbus :
+Modbus est un protocole de communication série développé et publié par Modicon® en 1979 pour être utilisé avec ses automates programmables industriels (API ou PLC). Modbus est en fait une méthode permettant de transmettre des informations entre des appareils électroniques à l'aide de lignes de communication série.
+Cette communication fonctionne grâce à un modèle classique Client/Serveur.
 
-Pour ne pas entrer dans trop de detail et dans le but de pouvoir vous expliquer l'essentiel, on va vous expliquer qu'est ce que Modbus est assez simplement.
+Pour que cette communication marche :
 
-Modbus est un protocole de communication série développé et publié par Modicon® en 1979 pour être utilisé avec ses automates programmables industriels (API ou PLC). Modbus est en faite une methode permettant de transmettre des informations entre des appareils électroniques à l'aide de lignes de communication série.
-Cette communication fonctionne grace a un modele classique Client/Serveur.
+Il y a premièrement des appareils qui demandent des informations, qui eux sont nommés clients Modbus.
 
-pour que cette communication marche ,
- 
-Il y a premierement des appareils qui demande des informations qui eux sont nommees Client Modbus.
+Le client a toujours l'initiative : il envoie une requête à un appareil (par exemple : demander à l'appareil numéro 12 d'envoyer la valeur de la température).
 
-Le client a toujours l'initiative , il envoie une requete a un appareil(
-par exemple : Demande a l'appareil numero 12 d'envoyer la valeur de la temperature).
-
-
-Deuxiement , il y a les appareils qui fournissent ces informations et sont appeler serveurs Modbus.
-Dans ces apparails on peux compter 
+Deuxièmement, il y a les appareils qui fournissent ces informations et qui sont appelés serveurs Modbus.
+Dans ces appareils, on peut compter :
 - capteurs
 - variateurs
-- autres plc
+- autres PLC
 
-Ces appareils du cote serveur reste silencieux tant qu'on parle pas. Ils repondent uniquement quand leur adresses (qui ne peux etre selement entre 1 et 247 car c'est la limite implimente avec modbus) est appelee. 
+Ces appareils du côté serveur restent silencieux tant qu'on ne leur parle pas. Ils répondent uniquement quand leur adresse (qui peut seulement être entre 1 et 247, car c'est la limite implémentée avec Modbus) est appelée.
 
-#### Les zones de memoires.
+#### Les zones de mémoire
 
 Pour que le client et le serveur se comprennent, Modbus sépare la mémoire de chaque appareil en 4 catégories selon la taille des données (1 bit ou 16 bits) et ce qu'on a le droit de faire avec (lire seulement ou lire et écrire) :
 
@@ -345,13 +221,13 @@ Pour que le client et le serveur se comprennent, Modbus sépare la mémoire de c
 
 - **Holding Registers (Registres de maintien)** — *16 bits (nombre entier), Lecture / Écriture* : Ce sont aussi des valeurs sur 16 bits, mais cette fois on peut les lire et les modifier. C'est très pratique pour lire ou changer une consigne, comme la vitesse d'un moteur ou un seuil de déclenchement.
 
-Aussi , avec chaque requete qui est envoyer, il y a aussi un **Code de fonction** qui est la facons d'on on indique quelle est l'action qui est voulu. par exemple, FC03 pour lire des Holding register ou FC05 pour ecrire un coil.
+Aussi, avec chaque requête qui est envoyée, il y a un **code de fonction**, qui est la façon dont on indique quelle est l'action voulue. Par exemple, FC03 pour lire des *Holding Registers* ou FC05 pour écrire un *Coil*.
 
-### Les varitantes RTU, ASCII et TCP  
+#### Les variantes RTU, ASCII et TCP
 
-Lors qu'il faut faire ou envoyer une requete Modbus, il faut penser a la facons et la maniere dont on va envoyer cette requetes. Pour prendre une decision sur comment on va faire cette envoi il y a plusieurs parametre et critere a prendre en compte.
+Lorsqu'il faut faire ou envoyer une requête Modbus, il faut penser à la façon et à la manière dont on va envoyer cette requête. Pour prendre une décision sur comment on va faire cet envoi, il y a plusieurs paramètres et critères à prendre en compte :
 
-- Les ports disponibles sur tes appareils
+- Les ports disponibles sur vos appareils
 - La distance et la topologie du câblage
 - Le nombre d'appareils qui posent des questions (clients)
 - La fréquence des requêtes et le volume de données
@@ -359,56 +235,57 @@ Lors qu'il faut faire ou envoyer une requete Modbus, il faut penser a la facons 
 - L'environnement électromagnétique
 - La cybersécurité et l'isolement
 
-Maintenant que les parametre et critere a prendre en compte sont etablies, je vais vous expliquer et vous presentes les principals manieres disponible d'envoyer ces requetes, en fesant un lien avec quelle parametre chacuns de ces moyens remplient et en donnant des exemples claires.
+Maintenant que les paramètres et critères à prendre en compte sont établis, je vais vous expliquer et vous présenter les principales manières disponibles d'envoyer ces requêtes, en faisant un lien avec les paramètres que chacun de ces moyens remplit et en donnant des exemples clairs.
 
-**Modbus RTU** 
+**Modbus RTU**
 
-Ici, tous les appareils sont branchés en chaîne sur un simple câble électrique à deux fils. Un seul appareil parle a la fois pour eviter que les signaux ne se melanges. On utilise une requete modbus RTU dans losrqu'il y a des parametre physique et couteuse comme avec les grande installation comme un parce ou on a besoin de 20 a 30 capteur de temperature qui serait doivent etre eparpiller sur une grande surface. Un seul cable a deux fils peux etre passe en guirlande sur 500 mettre facilement et la ou un petit capteur a 30 na pas la place et la puissance pour une carte reseau , il peux tres bien fonctionner avec une puce de serie RTU.
+Ici, tous les appareils sont branchés en chaîne sur un simple câble électrique à deux fils. Un seul appareil parle à la fois pour éviter que les signaux ne se mélangent. On utilise une requête Modbus RTU lorsqu'il y a des paramètres physiques et coûteux, comme avec les grandes installations telles qu'un parc où on a besoin de 20 à 30 capteurs de température qui doivent être éparpillés sur une grande surface. Un seul câble à deux fils peut être passé en guirlande sur 500 mètres facilement et, là où un petit capteur à 30 $ n'a pas la place ni la puissance pour une carte réseau, il peut très bien fonctionner avec une puce série RTU.
 
+**Modbus ASCII**
 
-**Modbus  ASCII** 
 C'est exactement le même principe et le même câble que RTU, sauf qu'au lieu d'envoyer le message en binaire compact, on l'envoie sous forme de caractères lisibles par un humain (des lettres et des chiffres classiques).
 
-Pour donner un exemple , on peux imaginer que ce type de requete modbus serait plus utiliser dans une vielle usine ou la technologie du RTU pourrait faire bogger le vieux materiel qui pourrait se trouver dans cette usine et ainsi couper la communication.
-Pour etre precis dans se qui se passerait losqu'on parle de "Bogue" : 
-c'est que Modbus RTU utilise le siclence pour detecter la fin du message et puisque dans certaines technologie enciennes comme une radio a tandance a faires des pauses pendant l'envoi, alors la pause pourrait donner un fausse indication que le message est fini et risque de couper la communication.
-Avec ASCII, le message a un debut et une fin defini et donc ne laisse aucune marge d'arreur losqu'on a affaire avec des systemes de communications moins modernes ou lents.
+Pour donner un exemple, on peut imaginer que ce type de requête Modbus serait plus utilisé dans une vieille usine où la technologie du RTU pourrait faire boguer le vieux matériel qui pourrait se trouver dans cette usine et ainsi couper la communication.
+Pour être précis dans ce qui se passerait lorsqu'on parle de « bogue » :
+c'est que Modbus RTU utilise le silence pour détecter la fin du message et, puisque certaines technologies anciennes comme une radio ont tendance à faire des pauses pendant l'envoi, alors la pause pourrait donner une fausse indication que le message est fini et risquerait de couper la communication.
+Avec ASCII, le message a un début et une fin définis et ne laisse donc aucune marge d'erreur lorsqu'on a affaire à des systèmes de communication moins modernes ou lents.
 
-**Modbus TPC** 
+**Modbus TCP**
 
-Ici, ce n'est plus un  câble série et on fait passer exactement les mêmes ordres Modbus sur un réseau informatique classique (câble Ethernet RJ45, switch, routeur la même technologie qu'on ordi)
+Ici, ce n'est plus un câble série et on fait passer exactement les mêmes ordres Modbus sur un réseau informatique classique (câble Ethernet RJ45, switch, routeur : la même technologie qu'un ordinateur).
 
-C'est d'ailleur cette methode que nous aller expliquer en detail puisque contrairement au autre, vous aller l'utiliser. Effectivement dans le contexte de notre atelier qui porte sur Une usine vertuelle qui va utiliser un plc virtuelle, vous aller devoir faire une connexion modbus TPC. Avant de continuer dans les specifications du fonctionnement de la requetes Modbus TPC que vous aller devoir utiliser, il faut vous presenter les outils que nous aller avoir besoin pour tout le reste du projet.
+C'est d'ailleurs cette méthode que nous allons expliquer en détail puisque, contrairement aux autres, vous allez l'utiliser. Effectivement, dans le contexte de notre atelier qui porte sur une usine virtuelle qui va utiliser un PLC virtuel, vous allez devoir faire une connexion Modbus TCP. Pour continuer dans les spécifications du fonctionnement de la requête Modbus TCP que vous allez devoir utiliser, il faut vous présenter les outils dont nous allons avoir besoin pour tout le reste du projet.
 
-### OpenPlc 
+### OpenPLC
 
-OpenPlc , comment expliquer dans la partie histoire et contextuelles des notes de cours qui vous pouvez retrouver ici [↑](#presentation-openplc) OpenPlc est plateform logicelle open source d'automate programmable industriel qui est avant tout concus pour programmer, simuler et executer des logiques d'automatisation. 
+OpenPLC, comme expliqué dans la partie historique et contextuelle des notes de cours que vous pouvez retrouver ici [↑](#presentation-openplc), est une plateforme logicielle open source d'automate programmable industriel qui est avant tout conçue pour programmer, simuler et exécuter des logiques d'automatisation.
 
-#### Open Plc Editor/IDE
-Comme avec vsCode openPlc a un code editor qui permet d'ecrire la logique que l'on veux. C'est dans ce texte editor que vous aller ecrire le code de logique de l'usine pour completer l'atelier.
+#### OpenPLC Editor / IDE
 
-#### Open Plc runtime V4
-Si openPlc editor est la vsCode , alors openPlc RunTime serait un serveur.
-C'est aussi RunTime qui execute la logique compile, qui gere les controlleurs visuels et tout le reste du materiere compatible et connecte.
+Comme avec VS Code, OpenPLC a un *code editor* qui permet d'écrire la logique que l'on veut. C'est dans ce *text editor* que vous allez écrire le code de logique de l'usine pour compléter l'atelier.
 
-Maintenant que vous avez une petite idde de ces deux outils , je veux vous faire comprendre le role de ceux-ci dans notre atelier se qui devrait vous eclarer grandement sur leur fonctionnement general, leur utilite mais sourtout pousser votre comprension de qu'est ce quils sont reelement.
+#### OpenPLC Runtime v4
 
-Dans notre atelier, il y a 3 chose qui travaille ensemle.
+Si OpenPLC Editor est le VS Code, alors OpenPLC Runtime serait un serveur.
+C'est aussi le Runtime qui exécute la logique compilée, qui gère l'interface web de supervision et les entrées/sorties virtuelles, ainsi que tout le reste du matériel compatible et connecté.
 
-**1 : OpenPlc Editor** 
-C'est comme deja expliquer la ou vous aller ecrire votre code qui servera de logique automatise pour faire fonctionner l'usine en fonction de se qui vous lui demander. C'est la ou vous devrez configurer les adresses et une fois pretes, openPlc Editor envoie le programme compile avec Runtime via localHost:8843. 
+Maintenant que vous avez une petite idée de ces deux outils, je veux vous faire comprendre le rôle de ceux-ci dans notre atelier, ce qui devrait vous éclairer grandement sur leur fonctionnement général et leur utilité, mais surtout pousser votre compréhension de ce qu'ils sont réellement.
 
-**2 : OpenPlc Runtime V4** 
-Open RunTime est le client Modbus.
-C'est lui qui envoie les requetes reseau.
-Dans ce contexte un peu donc dire que OpenPlc serait le plc virtuelle qui va faire tourne la boucle du cycle de scrutation, que vous aller utiliser pour prendre les entrers comme un bouton , qui va enuite executer la logique que vous aller faire dans l'editor et qui va finalement renvoyer les sorties et controller les sorties,  par exemple un bras mechanique.
+Dans notre atelier, il y a 3 choses qui travaillent ensemble.
+
+**1 : OpenPLC Editor**
+C'est, comme déjà expliqué, là où vous allez écrire votre code qui servira de logique automatisée pour faire fonctionner l'usine en fonction de ce que vous lui demandez. C'est là où vous devrez configurer les adresses et, une fois prêtes, OpenPLC Editor envoie le programme compilé au Runtime via localhost:8443.
+
+**2 : OpenPLC Runtime v4**
+OpenPLC Runtime est le client Modbus.
+C'est lui qui envoie les requêtes réseau.
+Dans ce contexte, on peut donc dire qu'OpenPLC serait le PLC virtuel qui va faire tourner la boucle du cycle de scrutation, que vous allez utiliser pour prendre les entrées comme un bouton, qui va ensuite exécuter la logique que vous allez faire dans l'éditeur et qui va finalement renvoyer les sorties et contrôler les sorties, par exemple un bras mécanique.
 
 **3 : Usine virtuelle**
-factory-web sera votre interface qui simulera une usine 2d en localhost:3000.
-C'est ca qui va etre votre serveur Modbus TCP. Elle ecoute sur le port 5020 et attend les requetes d'openPlc.
+`factory-web` sera votre interface qui simulera une usine 2D sur localhost:3000.
+C'est ça qui va être votre serveur Modbus TCP. Elle écoute sur le port 5020 et attend les requêtes d'OpenPLC.
 
-
-
+Maintenant que vous avez tout le contexte et les informations nécessaires, vous pouvez consulter les notes sur le langage [Structured Text](./structured_text.md), puis passer à l'atelier pour pratiquer et utiliser ces concepts : [Atelier](./atelier.md)
 
 ## Lexique
 

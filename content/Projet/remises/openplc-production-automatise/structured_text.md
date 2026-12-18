@@ -19,27 +19,27 @@ Comme mentionné plus haut, il y a 5 langages de programmation possibles pour pr
   <tr>
     <td align="center" width="50%">
       <strong>Ladder Diagram</strong><br><br>
-      <img src="../ladderDiagram.png" alt="schema ladder" width="120" height="100">
+      <img src="../images/ladderDiagram.png" alt="schema ladder" width="120" height="100">
     </td>
     <td align="center" width="50%">
       <strong>Function Block Diagram</strong><br><br>
-      <img src="../functionBlockDiagram.jpg" alt="schema function block diagram" width="140" height="100">
+      <img src="../images/functionBlockDiagram.jpg" alt="schema function block diagram" width="140" height="100">
     </td>
   </tr>
   <tr>
     <td align="center">
       <strong>Sequential Function Chart</strong><br><br>
-      <img src="../sequentialFunctionChart.png" alt="schema sequential function chart" width="100" height="120">
+      <img src="../images/sequentialFunctionChart.png" alt="schema sequential function chart" width="100" height="120">
     </td>
     <td align="center">
       <strong>Instruction List</strong><br><br>
-      <img src="../instructionList.png" alt="schema instruction list" width="120" height="100">
+      <img src="../images/instructionList.png" alt="schema instruction list" width="120" height="100">
     </td>
   </tr>
   <tr>
     <td align="center" colspan="2">
       <strong>Structured Text</strong><br><br>
-      <img src="../structuredText.png" alt="schema structured text" width="120" height="100">
+      <img src="../images/structuredText.png" alt="schema structured text" width="120" height="100">
     </td>
   </tr>
 </table>
