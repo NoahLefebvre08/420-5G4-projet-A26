@@ -5,7 +5,7 @@ weight = 2
 
 ### Aperçu du résultat final attendu :
 
-![demo usine](../images/ExempleUsineGif.gif)
+<div style="width:100%;height:0;padding-bottom:42%;position:relative;"><iframe src="https://giphy.com/embed/NsjgpbujgL3YQF6n7l" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div>
 
 ## 1. Mise en place de l'usine virtuelle
 
@@ -127,7 +127,7 @@ Ce bouton sert à démarrer/stopper le cycle de scrutation du PLC.
 
 ## 3. Exercices à compléter en Structured Text (les exercices doivent être suivis dans l'ordre)
 
-**Consultez les notes de cours sur Structured Text pour vous aider :** [Guide Structured Text](./notes_de_cours.md)
+**Consultez les notes de cours sur Structured Text pour vous aider :** [Guide Structured Text](./structured_text.md)
 
 ### Exercice 1
 

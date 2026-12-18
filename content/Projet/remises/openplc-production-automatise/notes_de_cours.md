@@ -297,3 +297,12 @@ Maintenant que vous avez tout le contexte et les informations nécessaires, vous
 
 <span id="def-table-sorties">**Table des sorties**</span>
 : Zone de la mémoire RAM du PLC où le programme stocke les résultats des tests logiques (commandes destinées aux actionneurs, moteurs, voyants) avant leur écriture physique sur les modules de sortie.
+
+## Sources
+
+Structured Text : 
+
+https://plc3000.com/programming-en/st-language-loops-considered-harmful/
+https://www.plcacademy.com/structured-text-tutorial/
+
+Recherches par LLMs en grande partie (Gemini Neon).
