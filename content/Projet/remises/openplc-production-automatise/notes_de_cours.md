@@ -113,7 +113,7 @@ Un PLC (Programmable Logic Controller) est un petit ordinateur qui est capable d
 
 Que ce soit dans une application commerciale ou industrielle, les PLC sont autant utilisés pour contrôler des systèmes avec de petites interventions manuelles qui prennent de simples commandes comme marche/arrêt, qu'avec des systèmes bien plus complexes qui prennent en compte des calculs, des séquences spécifiques et une logique particulière.
 
-<img src="fonctionnement_plc.jpg" onerror="this.onerror=null;this.src='../fonctionnement_plc.jpg';" alt="Du contrôle simple à l'automatisation complexe avec un PLC" style="max-width: 100%; height: auto; border-radius: 8px;">
+<img src="../fonctionnement_plc.jpg" alt="Du contrôle simple à l'automatisation complexe avec un PLC" style="max-width: 100%; height: auto; border-radius: 8px;">
 
 ### Contexte historique des Programmable Logic Controller.
 

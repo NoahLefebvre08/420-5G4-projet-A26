@@ -1,8 +1,11 @@
-# Atelier
++++
+title = "Atelier"
+weight = 2
++++
 
 ### Aperçu du résultat final attendu :
 
-![demo usine](./ExempleUsineGif.gif)
+![demo usine](../ExempleUsineGif.gif)
 
 ## 1. Mise en place de l'usine virtuelle
 
@@ -36,7 +39,7 @@ Sur Linux : **Docker** installé + OpenPLC Editor v4 installé.
 Pour installer OpenPLC Editor sur Linux :
 1. Téléchargez le `.AppImage` sur le site officiel (faites défiler vers le bas et choisissez Linux x64 dans « Other platforms ») : https://autonomylogic.com/products/openplc
 
-<img src="etapeInstallationOpenPLCLinux.png" alt="installationOpenPLC linux" width="300" height="200">
+<img src="../etapeInstallationOpenPLCLinux.png" alt="installationOpenPLC linux" width="300" height="200">
 
 2. Rendez-le exécutable et lancez-le :
 ```bash
@@ -112,11 +115,11 @@ Vous êtes maintenant prêt à programmer le PLC en Structured Text.
 
 ---
 
-<img src="boutonBuild.png" alt="bouton build" width="50" height="50">
+<img src="../boutonBuild.png" alt="bouton build" width="50" height="50">
 
 Ce bouton sert à compiler votre code et à le téléverser au PLC. Il faudra refaire un *Build and upload* à chaque modification.
 
-<img src="boutonPlay.png" alt="bouton play" width="50" height="50">
+<img src="../boutonPlay.png" alt="bouton play" width="50" height="50">
 
 Ce bouton sert à démarrer/stopper le cycle de scrutation du PLC.
 
@@ -147,8 +150,7 @@ Vérifiez dans votre table des variables d'OpenPLC Editor v4 que vous avez bien 
 
 *(Pourquoi utiliser une variable pour gérer l'état de la ligne plutôt que simplement mettre le moteur `MOTOR_CONV` à `TRUE` ou `FALSE` ? Car il se peut que plus tard, on ait besoin de mettre en pause le tapis pendant 1 seconde le temps que le bras pousse une boîte défectueuse, tout en gardant en mémoire que la ligne est toujours en marche. C'est une bonne habitude de séparer l'état de la ligne et la commande physique du moteur.)*
 
-<details>
-<summary>Solution :</summary>
+{{% expand title = "Solution :"%}}
 
 ```iecst
 LIGNE_EN_MARCHE := (LIGNE_EN_MARCHE OR BTN_START) AND (NOT BTN_STOP) AND ESTOP_OK;
@@ -158,7 +160,7 @@ LIGHT_YELLOW := NOT LIGNE_EN_MARCHE AND ESTOP_OK;
 ```
 
 Cette solution est un exemple. Il y a d'autres façons d'arriver au même résultat.
-</details>
+{{% /expand %}}
 
 ### Exercice 2
 
@@ -187,8 +189,7 @@ Aussi, si le tapis continue d'avancer à pleine vitesse pendant l'action du vér
 
 (À noter que, pour des raisons de limitations de la simulation, le code `ACT_PUSHER := SENS_DEFECT;` marche dans notre usine web. Cependant, nous voulons imiter le codage d'un vrai PLC dans une vraie usine, alors il vous faudra trouver une solution plus élaborée pour réussir l'atelier.)
 
-<details>
-<summary>Solution :</summary>
+{{% expand title = "Solution :"%}}
 
 ### Approche 1 (simple variable d'état)
 
@@ -229,7 +230,7 @@ ACT_PUSHER := EJECTION_EN_COURS;
 ```
 
 Ces solutions sont des exemples. Il y a d'autres façons d'arriver au même résultat.
-</details>
+{{% /expand %}}
 
 ### Exercice 3
 
@@ -269,8 +270,7 @@ La section **2. Injection de Pannes & Anomalies** de l'usine virtuelle vous perm
 
 Si vous voulez vous mettre au défi, vous pouvez essayer d'indiquer un arrêt d'urgence en activant la lumière rouge et d'indiquer une panne en faisant clignoter la lumière rouge. Si vous avez envie d'essayer (totalement optionnel), deux petits timers `TON` qui se relancent mutuellement toutes les `500 ms` permettent de faire un clignoteur universel `Clignotant : BOOL`.
 
-<details>
-<summary>Solution :</summary>
+{{% expand title = "Solution :"%}}
 
 ```iecst
 LIGNE_EN_MARCHE := (LIGNE_EN_MARCHE OR BTN_START) AND (NOT BTN_STOP) AND ESTOP_OK AND NOT DEFAUT_ACTIF;
@@ -353,6 +353,6 @@ CLIGNOTANT := TIMER_CLIGNOTE_OFF.Q;
 ```
 
 Cette solution est un exemple. Il y a d'autres façons d'arriver au même résultat.
-</details>
+{{% /expand %}}
 
 ---
