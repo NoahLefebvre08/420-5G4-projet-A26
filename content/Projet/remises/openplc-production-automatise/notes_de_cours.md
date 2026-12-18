@@ -300,9 +300,31 @@ Maintenant que vous avez tout le contexte et les informations nécessaires, vous
 
 ## Sources
 
-Structured Text : 
+**PLC et histoire :**
+- Wikipédia Automate programmable industriel : https://fr.wikipedia.org/wiki/Programmable_logic_controller
+- PLC Mastery — Histoire de l'automate programmable : https://plcmastery.com/histoire-de-lautomate-programmable-plc/
+- RealPars — What is a PLC? : https://www.realpars.com/blog/what-is-a-plc
 
-https://plc3000.com/programming-en/st-language-loops-considered-harmful/
-https://www.plcacademy.com/structured-text-tutorial/
+**Cycle de scrutation et bases des PLC :**
+- PLC Academy — Tutoriels et bases sur les PLC : https://www.plcacademy.com/
+- Wikipedia — Cycle de scrutation (*PLC scan cycle*) : https://en.wikipedia.org/wiki/Programmable_logic_controller#PLC_scan_cycle
+
+**Modbus et variantes (RTU, ASCII, TCP) :**
+- Wikipédia  Modbus : https://fr.wikipedia.org/wiki/Modbus
+- Simply Modbus — FAQ (principes, zones mémoire, codes de fonction, RTU) : https://www.simplymodbus.ca/FAQ.htm
+- Simply Modbus — Modbus ASCII : https://www.simplymodbus.ca/ASCII.htm
+- Simply Modbus — Modbus TCP : https://www.simplymodbus.ca/TCP.htm
+
+**OpenPLC :**
+- Autonomy Logic — Site officiel : https://autonomylogic.com/
+- Autonomy Logic — Page OpenPLC : https://autonomylogic.com/products/openplc
+- GitHub — Organisation Autonomy-Logic : https://github.com/Autonomy-Logic
+- GitHub — OpenPLC Editor : https://github.com/Autonomy-Logic/openplc-editor
+- GitHub — OpenPLC Runtime v4 : https://github.com/Autonomy-Logic/openplc-runtime
+- GitHub — OpenPLC v3 (projet original de Thiago Alves) : https://github.com/thiagoralves/OpenPLC_v3
+
+**Structured Text :**
+- https://plc3000.com/programming-en/st-language-loops-considered-harmful/
+- https://www.plcacademy.com/structured-text-tutorial/
 
 Recherches par LLMs en grande partie (Gemini Neon).
